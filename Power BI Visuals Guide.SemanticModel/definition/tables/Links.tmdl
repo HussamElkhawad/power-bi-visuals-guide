@@ -1,0 +1,32 @@
+table Links
+	lineageTag: b62fc4ea-7a61-43c0-bac2-2c8d72e801b4
+
+	column 'From Page'
+		dataType: string
+		lineageTag: 58327c64-d6ee-3ca3-4d29-f1239f778804
+		summarizeBy: none
+		sourceColumn: From Page
+
+	column 'To Page'
+		dataType: string
+		lineageTag: c8d29ff7-d7b0-23f5-3bc0-8ae94527537a
+		summarizeBy: none
+		sourceColumn: To Page
+
+	column Clicks
+		dataType: int64
+		lineageTag: 70cb2085-bf5e-ce14-a23b-3091aa6bd1a3
+		summarizeBy: none
+		sourceColumn: Clicks
+
+	partition Links = m
+		mode: import
+		source =
+				let
+				    T = #table(type table [From Page = text, To Page = text, Clicks = Int64.Type], {
+				        {"Home","Products",420},{"Home","Offers",310},{"Home","Blog",140},{"Home","About",60},{"Products","Electronics",230},{"Products","Sports",150},{"Products","Books",90},{"Products","Garden",70},
+				        {"Offers","Electronics",120},{"Offers","Cart",160},{"Electronics","Cart",190},{"Sports","Cart",95},{"Books","Cart",60},{"Garden","Cart",35},{"Cart","Checkout",280},{"Cart","Help",45},
+				        {"Checkout","Thank you",240},{"Checkout","Help",30},{"Blog","Products",55},{"Blog","Newsletter",80},{"About","Contact",25},{"Help","Contact",40}})
+				in
+				    T
+

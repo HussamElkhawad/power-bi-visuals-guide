@@ -1,0 +1,285 @@
+#compare|Compare
+#parts|Parts and flow
+#spread|Spread and relations
+#time|Over time
+#kpi|KPIs and filters
+@tornado|compare|Tornado Chart|Which side is bigger in each category?|v
+what|Horizontal bars that grow from the middle in two directions, to compare two values per category.
+when|To compare two years or two groups side by side.
+fields|Category: Product#Values: Revenue 2024 K and Revenue 2025 K
+steps|Put the categories in Category.#Add exactly two measures to Values.#Turn on Data labels.
+care|It does not suit more than two measures.
+ideas|Men and women, income and expenses, before and after.
+@bullet|compare|Bullet Chart|Did we reach the target?|v
+what|A bar for the actual value with a mark for the target.
+when|To show many targets in a small space.
+fields|Category: Region#Value: Target Met %#Target Value: Bullet Mark
+steps|Put the actual value in Value and the target in Target Value.#Set Minimum and Maximum so all bars share one scale.
+care|Use the same scale for every bar, or the comparison misleads.
+ideas|Sales targets, completion rates, budget use.
+@radar|compare|Radar Chart|Is performance balanced?|v
+what|A polygon where each corner is a category and the distance from the centre is the value.
+when|To compare two series on a small number of axes.
+fields|Category: Region#Y: Revenue K and Target K
+steps|Put the axes in Category.#Add two measures to Y.
+care|Use it with 5 to 8 axes that share the same unit.
+ideas|Supplier reviews, team skills, department maturity.
+@dot|compare|Dot Plot|How do I compare with dots instead of bars?|v
+what|A column of dots above each category that rises as the value grows.
+when|For a quick comparison of a few categories.
+fields|Category: Region#Values: Revenue K
+steps|Put the categories in Category and the measure in Values.#Turn on Data labels.
+care|The number of dots is not the value, and the height may not match it exactly. Rely on the label.
+ideas|Orders, complaints, incidents.
+@lollipop|compare|Lollipop Chart|Who is in the lead?|d
+what|A thin line that ends in a dot, a lighter alternative to bars.
+when|To rank many items without clutter.
+fields|Values: Product and Revenue K
+steps|Add both fields to Deneb.#Paste the specification from deneb/lollipop.json.
+care|Always start the axis at zero.
+ideas|Branch ranking, top products, survey results.
+@dumbbell|compare|Dumbbell Chart|How much did each item change?|d
+what|Two dots per item, joined by a line that shows the size of the gap.
+when|To show the change between two periods for many items.
+fields|Values: Product, Revenue 2024 K and Revenue 2025 K
+steps|Add the three fields to Deneb.#Paste the specification from deneb/dumbbell.json.
+care|Give the two periods clearly different colours and a legend.
+ideas|Salaries, prices before and after, grades.
+@radialbar|compare|Radial Bar Chart|How do I make a ranking eye-catching?|d
+what|Circular bars: the larger the value, the wider the angle.
+when|In presentations that need an attractive shape for a few categories.
+fields|Values: Region and Revenue K
+steps|Add both fields to Deneb.#Paste the specification from deneb/radialbar.json.
+care|The outer bar looks longer than it really is, so show the number.
+ideas|Completion rates, branch shares, team results.
+@parallel|compare|Parallel Coordinates|How do I compare many measures?|d
+what|Parallel vertical axes, where each line is an item that crosses every axis at its value.
+when|To compare items on several measures with different units.
+fields|Values: Product, Category and four measures
+steps|Add the fields to Deneb.#Paste the specification from deneb/parallel.json.
+care|Each axis runs from its lowest to its highest value, so positions are relative.
+ideas|Comparing cars, suppliers, candidates.
+@sunburst|parts|Sunburst|How does the total break down?|v
+what|Nested rings, each one a deeper level of the hierarchy.
+when|To show a hierarchy of two or three levels.
+fields|Groups: Category, then Product#Values: Revenue K
+steps|Add the levels to Groups in order.#Put the measure in Values.
+care|Small slices are hard to read, so stop at three levels.
+ideas|Budget, stock structure, causes of faults.
+@aster|parts|Aster Plot|What is the share, and how good is it?|v
+what|A ring where the width of a slice is one measure and its length is another.
+when|When you need two measures per category in one shape.
+fields|Category: Region#First Y: Target Met %#Second Y: Revenue K
+steps|Put the categories in Category.#Add the length measure, then the width measure, to Y.
+care|Tell the reader what length and width mean.
+ideas|Branch performance with size, quality with weight.
+@mekko|parts|Mekko Chart|How big is it, and what is it made of?|v
+what|Stacked columns whose width changes with the size of the category.
+when|When size and share both matter.
+fields|Category: Region#Series: Category#Y and Width: Revenue K
+steps|Put the categories in Category and the parts in Series.#Put the width measure in Width.
+care|Keep the parts to 5 or 6.
+ideas|Market share, budget by department.
+@sankey|parts|Sankey Diagram|Where do amounts come from and go?|v
+what|Bands that link two groups; the width of a band is the amount.
+when|To follow how an amount is split from source to destination.
+fields|Source: Category#Destination: Channel#Weight: Revenue K
+steps|Put the source in Source and the destination in Destination.#Put the measure in Weight.
+care|Combine small items if there are more than 10 on either side.
+ideas|Customer journey, spending items, energy.
+@chord|parts|Chord Diagram|How strongly are two groups linked?|v
+what|A circle whose edges are joined by bands as wide as the link.
+when|To explore links between groups.
+fields|From: Region#To: Category#Values: Revenue K
+steps|Put the first group in From and the second in To.#Put the measure in Values.
+care|New readers need an explanation. Do not use it for exact numbers.
+ideas|Travel between cities, work shared by departments.
+@force|parts|Force-Directed Graph|Who is connected to whom?|v
+what|A network of dots and lines that arranges itself.
+when|To explore a network of relations.
+fields|Source: From Page#Target: To Page#Weight: Clicks
+steps|Put the two ends of the link in Source and Target.#Add Weight to change the line thickness.
+care|It becomes unreadable with hundreds of dots.
+ideas|Website links, suppliers and materials, system dependencies.
+@waffle|parts|Waffle Chart|How many in every hundred?|d
+what|A grid of 100 squares, each worth 1%.
+when|To explain percentages to a general audience.
+fields|Values: Category and Revenue K
+steps|Add both fields to Deneb.#Paste the specification from deneb/waffle.json.
+care|Numbers are rounded to the nearest 1%.
+ideas|Vote results, customer groups, completion rate.
+@waterfall|parts|Waterfall Chart|What changed the result?|d
+what|Floating columns that explain the move from one number to another.
+when|To explain the gap between two years, or between plan and actual.
+fields|Values: Step, Order, Amount and Kind
+steps|Prepare a table with the steps, their amounts and their order.#Paste the specification from deneb/waterfall.json.
+care|Use three colours for increase, decrease and total.
+ideas|Profit change, stock movement, budget revisions.
+@histogram|spread|Histogram|How are the values spread?|v
+what|Columns that count how many items fall in each range.
+when|To understand the spread of one number.
+fields|Values: Spend#Frequency: Customer Count
+steps|Put a numeric column in Values.#Change the number of Bins in Format.
+care|The number of bins changes the shape a lot, so try more than one.
+ideas|Customer ages, delivery time, salaries.
+@scatter|spread|Enhanced Scatter|Who breaks the pattern?|v
+what|A scatter chart that adds images, shapes and backgrounds.
+when|To find the relation between two measures, and the outliers.
+fields|Category: Customer#Series: Segment#X: Average Visits#Y: Average Spend
+steps|Put the item in Category.#Put one measure in X and another in Y.
+care|When two measures move together, one does not have to cause the other.
+ideas|Price and demand, experience and salary, risk and impact.
+@heatmap|spread|Table Heatmap|Where are the high values?|v
+what|A table whose cells are coloured by value.
+when|To scan many indicators at a glance.
+fields|Category: Region#Y: Four measures out of 100
+steps|Put the items in Category.#Add the measures to Y.
+care|Convert the measures to one unit before you compare colours.
+ideas|Branch reviews, student results, risk matrix.
+@wordcloud|spread|Word Cloud|Which words appear most?|v
+what|Words that grow with how often they appear.
+when|For a first look at a lot of text.
+fields|Category: Word#Values: Mentions
+steps|Put the text in Category.#Put the count in Values.
+care|Long words look bigger, so do not use it for exact comparison.
+ideas|Customer comments, ticket reasons, skills.
+@boxplot|spread|Box Plot|What is the usual range?|d
+what|A box holds the middle half of the values, a line marks the median, and dots mark outliers.
+when|To compare the spread of several groups.
+fields|Values: Customer, Segment and Spend
+steps|Add the columns to Deneb without summarizing them.#Paste the specification from deneb/boxplot.json.
+care|It does not show how many items there are, so say so if there are few.
+ideas|Salaries by department, response time, prices.
+@violin|spread|Violin Plot|What shape is the spread?|d
+what|A shape that is wide where values are common and narrow where they are rare.
+when|When a box plot hides more than one peak.
+fields|Values: Customer, Segment and Satisfaction
+steps|Add the columns to Deneb.#Paste the specification from deneb/violin.json.
+care|The curve is an estimate and can go slightly past the real values.
+ideas|Customer satisfaction, grades, waiting times.
+@beeswarm|spread|Beeswarm Plot|Where does each item fall?|d
+what|One dot per item; dots with close values stack around the middle line.
+when|To show every item without hiding any.
+fields|Values: Customer, Segment and Spend
+steps|Add the columns to Deneb.#Paste the specification from deneb/beeswarm.json.
+care|It suits a few hundred items at most.
+ideas|Employees by salary, orders by value.
+@punchcard|spread|Punch Card|When is it busiest?|d
+what|A grid of circles that grow with the value.
+when|To find patterns by day and hour.
+fields|Values: Weekday, Day No, Hour and Visits
+steps|Add the fields to Deneb.#Paste the specification from deneb/punchcard.json.
+care|Areas are hard to judge by eye, so use it for patterns and not for numbers.
+ideas|Rush hours, phone calls, faults.
+@stream|time|Stream Graph|How do the parts change?|v
+what|Flowing areas around a central axis.
+when|To show categories rising and falling over time.
+fields|Category: Month Start#Series: Category#Y: Revenue K
+steps|Put the date in Category and the categories in Series.#Put the measure in Y.
+care|Exact values are hard to read, so use it for the general trend.
+ideas|Audience interests, order types, traffic sources.
+@pulse|time|Pulse Chart|What happened, and when?|v
+what|An animated timeline that stops at events and explains them.
+when|In presentations.
+fields|Timestamp: Month Start#Value: Revenue K#Event: Peak Title and Peak Text
+steps|Add the date and the measure.#Write a text measure that returns text only at an event.#Press the play button above the chart.
+care|It is made for live presenting and does not suit print.
+ideas|Product launch story, campaign effect, project stages.
+@linedot|time|Line Dot Chart|How is the number growing?|v
+what|A line with dots that grow with the value. It can be animated.
+when|To show growth in front of an audience.
+fields|Date: Month Start#Values: Revenue K
+steps|Put the date in Date and the measure in Values.#To animate it, turn on Animated under Animation in Format.
+care|With animation on, the chart stays empty until you press play.
+ideas|Users, monthly spending, production.
+@gantt|time|Gantt Chart|Who works on what, and when?|v
+what|A timeline of tasks with the progress of each one.
+when|To follow a project plan.
+fields|Task: Task#Legend: Team#Start and End: The two task dates#Completion: Task Progress
+steps|Add the task name and its two dates.#Add progress as a number from 0 to 1.
+care|If the plan is long, show only the important tasks.
+ideas|Project plans, maintenance, leave.
+@ridgeline|time|Ridgeline Plot|How does the pattern change by day?|d
+what|Overlapping curves, one for each group.
+when|To compare the shape of a pattern across many groups.
+fields|Values: Weekday, Day No, Hour and Visits
+steps|Add the fields to Deneb.#Paste the specification from deneb/ridgeline.json.
+care|The overlap hides some values, so add space if you need to.
+ideas|Temperature by month, traffic by day.
+@calendar|time|Calendar Heatmap|Which days were busiest?|d
+what|One square for each day of the year, coloured by value.
+when|To find daily and seasonal patterns.
+fields|Values: Day and Visitors
+steps|Add a date column and a value to Deneb.#Paste the specification from deneb/calendar.json.
+care|Show one year at a time.
+ideas|Attendance, daily sales, faults.
+@slope|time|Slope Chart|Who went up and who went down?|d
+what|One line per item between two points in time; the slope shows the change.
+when|To compare only a start and an end.
+fields|Values: Region, Year and Revenue K
+steps|Add the fields to Deneb.#Paste the specification from deneb/slope.json.
+care|It hides what happened between the two points.
+ideas|Market share, branch ranking, two survey results.
+@bump|time|Bump Chart|How did the ranking change?|d
+what|Lines that follow the rank of each item from one period to the next.
+when|When rank matters more than value.
+fields|Values: Region, Quarter and Revenue K
+steps|Add the fields to Deneb.#Paste the specification from deneb/bump.json.
+care|It does not show how big the gap between ranks is.
+ideas|Ranking of teams, products, suppliers.
+@tachometer|kpi|Tachometer|Are we in the safe zone?|v
+what|A gauge with a needle and coloured ranges.
+when|For one number with known limits.
+fields|Value: Target Met %
+steps|Put the measure in Value.#Set the start and colour of each range in Format.
+care|It takes a lot of space for one number, so use few of them.
+ideas|Customer satisfaction, energy use, safety index.
+@multikpi|kpi|Multi KPI|How are all my indicators doing?|v
+what|One large main indicator above smaller ones with their trend lines.
+when|For an executive page with several indicators that share a date.
+fields|Date: Month Start#Values: Revenue K, Profit K and Total Units
+steps|Add the date first.#Add 3 to 5 measures. The first one is the main indicator.
+care|It does not suit indicators that have no date.
+ideas|Management page, operations, customer service.
+@dualkpi|kpi|Dual KPI|Do two indicators move together?|v
+what|Two small charts, one above the other, on the same time axis.
+when|For two related indicators in a small space.
+fields|Axis: Month Start#Top values: Revenue K#Bottom values: Profit K
+steps|Put the date in Axis.#Put one measure in each part.
+care|Each part has its own scale, so do not compare their heights.
+ideas|Revenue and profit, visits and orders.
+@powerkpi|kpi|Power KPI|How close are we to the target?|v
+what|Lines over time, with the current value and the gap at the top.
+when|To show actual, target and the gap together.
+fields|Axis: Month Start#Values: Revenue M and Target M
+steps|Put the date in Axis and both measures in Values.#Change the line style of each series in Format.
+care|It has many options, so start with the basic settings.
+ideas|Sales and target, spending and budget.
+@timeline|kpi|Timeline Slicer|How do I pick a period by dragging?|v
+what|A date filter with a bar you drag, from years down to days.
+when|When readers change the period often.
+fields|Time: Date from the Calendar table
+steps|Add a real date column.#Choose the level, then drag the two ends of the bar.
+care|Connect the calendar table to the other tables.
+ideas|Sales, attendance, visits.
+@chiclet|kpi|Chiclet Slicer|How do I turn a filter into buttons?|v
+what|A filter made of coloured buttons, which can also show images.
+when|For a few choices that readers use often.
+fields|Category: Category
+steps|Put the field in Category.#Set the number of columns and the colours in Format.
+care|Use a dropdown list if there are more than 10 choices.
+ideas|Branches, years, product logos.
+@textfilter|kpi|Text Filter|How do I search by word?|v
+what|A search box that filters the page by the word you type.
+when|When the list is long.
+fields|Field: Product
+steps|Put a text column in the field.#Type a word such as Watch, then press Enter.
+care|It looks for the text exactly as you type it.
+ideas|Order number, customer name, product description.
+@html|kpi|HTML Content|How do I design my own card?|v
+what|Shows any HTML design that you write inside a DAX measure.
+when|When no ready-made visual gives you the design you want.
+fields|Values: The Custom Card measure
+steps|Write a measure that returns HTML text.#Put it in Values.#Open the Custom Card measure to see the example.
+care|The text is limited to about 32 thousand characters.
+ideas|KPI cards, coloured tables, welcome pages.

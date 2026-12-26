@@ -1,0 +1,539 @@
+table 'Guide Measures'
+	lineageTag: bbfe6adf-44e5-43ac-ecd4-e8d5f6a96c4b
+
+	measure 'Revenue K' = DIVIDE(SUM(Sales[Revenue]), 1000)
+		formatString: #,0
+		lineageTag: fe60b7a7-1926-614a-998f-d8710f41d1e2
+
+	measure 'Cost K' = DIVIDE(SUM(Sales[Cost]), 1000)
+		formatString: #,0
+		lineageTag: 625608f6-9ca9-247e-13af-c70735d4b6ac
+
+	measure 'Profit K' = [Revenue K] - [Cost K]
+		formatString: #,0
+		lineageTag: 6cc198ff-40be-d0ea-0cd4-86c92cba6962
+
+	measure 'Target K' = DIVIDE(SUM(Sales[Target]), 1000)
+		formatString: #,0
+		lineageTag: bee29c15-132f-1292-ebc5-43be3dbaa2c0
+
+	measure 'Total Units' = SUM(Sales[Units])
+		formatString: #,0
+		lineageTag: f912b91b-5065-97d9-5742-ec6c9ede1f3c
+
+	measure 'Margin %' = DIVIDE([Profit K], [Revenue K])
+		formatString: 0.0%
+		lineageTag: def75d0a-e4ce-ee04-914a-688b0691ce44
+
+	measure 'Target Met %' = DIVIDE([Revenue K], [Target K])
+		formatString: 0.0%
+		lineageTag: a006ef21-a032-8544-40f2-131a067b57e2
+
+	measure 'Revenue 2024 K' = CALCULATE([Revenue K], 'Calendar'[Year] = 2024)
+		formatString: #,0
+		lineageTag: eab7a481-3baa-5765-acb5-72a1524d1815
+
+	measure 'Revenue 2025 K' = CALCULATE([Revenue K], 'Calendar'[Year] = 2025)
+		formatString: #,0
+		lineageTag: 08458dcd-9dc9-9aa0-6bfc-1d3bffa76456
+
+	measure 'Bullet Min' = 0
+		formatString: 0%
+		lineageTag: 058a76cc-6524-54b1-237d-64c2a8b2f714
+
+	measure 'Bullet Mark' = 1
+		formatString: 0%
+		lineageTag: 7addb30c-23c7-0ee7-4b29-d0c768910e92
+
+	measure 'Bullet Max' = 1.3
+		formatString: 0%
+		lineageTag: e0b200f5-382b-6eda-69f6-3cf66e6e6a08
+
+	measure 'Margin Score' = ROUND(100 * [Margin %], 0)
+		formatString: 0
+		lineageTag: 92439f8a-29bd-8dea-4076-58b12c06367b
+
+	measure 'Target Score' = ROUND(100 * [Target Met %], 0)
+		formatString: 0
+		lineageTag: a0627001-8cf3-5106-6415-8c161280eb55
+
+	measure 'Online Score' = ROUND(100 * DIVIDE(CALCULATE([Revenue K], Sales[Channel] = "Online"), [Revenue K]), 0)
+		formatString: 0
+		lineageTag: ff2cf464-3077-eac7-ce01-e4e46f294653
+
+	measure 'Store Score' = ROUND(100 * DIVIDE(CALCULATE([Revenue K], Sales[Channel] = "Store"), [Revenue K]), 0)
+		formatString: 0
+		lineageTag: c8577b57-7e4c-4e35-8a25-f0a375b73cf9
+
+	measure 'Clicks Total' = SUM(Links[Clicks])
+		formatString: #,0
+		lineageTag: c53b907c-cb04-4d8f-96b7-f8a74a8007e2
+
+	measure 'Mentions Total' = SUM(Words[Mentions])
+		formatString: #,0
+		lineageTag: 05baf4dc-c731-4dfc-6a3c-a4e23fb5c29e
+
+	measure 'Customer Count' = COUNTROWS(Customers)
+		formatString: #,0
+		lineageTag: 06805888-5267-d5ba-2d91-fc04ca331507
+
+	measure 'Average Spend' = AVERAGE(Customers[Spend])
+		formatString: #,0
+		lineageTag: 07bd1372-a607-025a-f43e-6f3b276590ec
+
+	measure 'Average Visits' = AVERAGE(Customers[Visits])
+		formatString: 0.0
+		lineageTag: 81ef6ed8-1b6a-6a21-9695-43983a532f80
+
+	measure 'Task Progress' = AVERAGE(Tasks[Progress])
+		formatString: 0%
+		lineageTag: 8676f323-0694-dd37-e080-0a6e3a817e8e
+
+	measure 'Peak Title' = IF([Revenue K] = MAXX(ALL('Calendar'[Month Start]), [Revenue K]) && [Revenue K] > 0, "Best month")
+		lineageTag: 380922e1-bc2e-d432-0ce3-e9798ae44a3f
+
+	measure 'Peak Text' = IF([Revenue K] = MAXX(ALL('Calendar'[Month Start]), [Revenue K]) && [Revenue K] > 0, FORMAT([Revenue K], "#,0") & " thousand")
+		lineageTag: 3aae2a9e-a724-f5ce-7fac-ca56476e54ae
+
+	measure 'Lesson tornado' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>أعمدة أفقية تنطلق من الوسط إلى جهتين، لمقارنة قيمتين لكل فئة.</p></div><div><h3>متى تستخدمه؟</h3><p>لمقارنة سنتين أو مجموعتين جنبًا إلى جنب.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Category</b><span>Product</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue 2024 K وRevenue 2025 K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع الفئات في Category.</li><li>أضف مقياسين اثنين إلى Values.</li><li>شغل Data labels.</li></ol></div><div class='wr'><h3>انتبه</h3><p>لا يناسب أكثر من مقياسين.</p></div><div><h3>أفكار لمشاريعك</h3><p>رجال ونساء، إيراد ومصروف، قبل وبعد.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: ff39f207-35c7-72c7-aae6-bd69772df8bb
+
+	measure 'Head tornado' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Tornado Chart</div><div class='s'>أيهما أكبر في كل فئة؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 92d54e30-535b-85dd-917a-a48f0998753b
+
+	measure 'Lesson bullet' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>شريط للقيمة الفعلية مع علامة للهدف.</p></div><div><h3>متى تستخدمه؟</h3><p>لعرض أهداف كثيرة في مساحة صغيرة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Category</b><span>Region</span></div><div class='fd'><b dir='auto'>Value</b><span>Target Met %</span></div><div class='fd'><b dir='auto'>Target Value</b><span>Bullet Mark</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع القيمة في Value والهدف في Target Value.</li><li>حدد Minimum وMaximum لتوحيد المقياس.</li></ol></div><div class='wr'><h3>انتبه</h3><p>وحّد المقياس بين الأشرطة، وإلا كانت المقارنة مضللة.</p></div><div><h3>أفكار لمشاريعك</h3><p>أهداف المبيعات، نسب الإنجاز، استهلاك الميزانية.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 55de57ef-8ade-f78c-8786-e2867931941b
+
+	measure 'Head bullet' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Bullet Chart</div><div class='s'>هل وصلنا إلى الهدف؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 0308f57e-a7da-def3-d9ce-79a574804d52
+
+	measure 'Lesson radar' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>شكل متعدد الأضلاع، كل زاوية فيه فئة والبعد عن المركز هو القيمة.</p></div><div><h3>متى تستخدمه؟</h3><p>لمقارنة سلسلتين على عدد قليل من المحاور.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Category</b><span>Region</span></div><div class='fd'><b dir='auto'>Y</b><span>Revenue K وTarget K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع المحاور في Category.</li><li>أضف مقياسين إلى Y.</li></ol></div><div class='wr'><h3>انتبه</h3><p>استخدمه مع 5 إلى 8 محاور لها وحدة القياس نفسها.</p></div><div><h3>أفكار لمشاريعك</h3><p>تقييم الموردين، مهارات الفريق، نضج الإدارات.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: ef2797a4-1d56-526c-4734-a9ba0ecd7728
+
+	measure 'Head radar' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Radar Chart</div><div class='s'>هل الأداء متوازن؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 9a73809b-a6b6-301c-a1d9-34798bba9190
+
+	measure 'Lesson dot' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>عمود من النقاط فوق كل فئة، يرتفع كلما زادت القيمة.</p></div><div><h3>متى تستخدمه؟</h3><p>لمقارنة سريعة بين فئات قليلة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Category</b><span>Region</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع الفئات في Category والمقياس في Values.</li><li>شغل Data labels.</li></ol></div><div class='wr'><h3>انتبه</h3><p>عدد النقاط لا يساوي القيمة، والارتفاع قد لا يتناسب معها بدقة. اعتمد على الرقم.</p></div><div><h3>أفكار لمشاريعك</h3><p>عدد الطلبات، الشكاوى، الحوادث.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c4913c25-bd4e-ae89-acd3-466deaf5f37a
+
+	measure 'Head dot' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Dot Plot</div><div class='s'>كيف أقارن بنقاط بدل الأعمدة؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 63fd0964-04bd-b37e-2d5c-97fa7f398ba5
+
+	measure 'Lesson lollipop' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>خط رفيع ينتهي بنقطة، وهو بديل أخف من الأعمدة.</p></div><div><h3>متى تستخدمه؟</h3><p>لترتيب عناصر كثيرة دون ازدحام.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Product وRevenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف الحقلين إلى Deneb.</li><li>الصق المواصفة من deneb/lollipop.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>ابدأ المحور من الصفر دائمًا.</p></div><div><h3>أفكار لمشاريعك</h3><p>ترتيب الفروع، أعلى المنتجات، نتائج استبيان.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 2d418f29-106e-7a4e-a95c-ac62fb9f8b99
+
+	measure 'Head lollipop' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Lollipop Chart</div><div class='s'>من في المقدمة؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: bfbe65e0-9d85-94d1-9d58-0c1544b668e5
+
+	measure 'Lesson dumbbell' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>نقطتان لكل عنصر بينهما خط يوضح حجم الفرق.</p></div><div><h3>متى تستخدمه؟</h3><p>لإظهار الفرق بين فترتين لعناصر كثيرة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Product وRevenue 2024 K وRevenue 2025 K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف الحقول الثلاثة إلى Deneb.</li><li>الصق المواصفة من deneb/dumbbell.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>ميز الفترتين بلونين واضحين مع مفتاح.</p></div><div><h3>أفكار لمشاريعك</h3><p>الرواتب، الأسعار قبل وبعد، الدرجات.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 353e250f-d132-e6e5-1c23-8ce5b77c304a
+
+	measure 'Head dumbbell' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Dumbbell Chart</div><div class='s'>كم تغير كل عنصر؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 83f43b11-5899-2a69-e589-9b72763345f5
+
+	measure 'Lesson radialbar' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>أشرطة دائرية، كلما زادت القيمة زادت الزاوية.</p></div><div><h3>متى تستخدمه؟</h3><p>في العروض التي تحتاج شكلًا جذابًا لفئات قليلة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Region وRevenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف الحقلين إلى Deneb.</li><li>الصق المواصفة من deneb/radialbar.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>الشريط الخارجي يبدو أطول من حقيقته، فاكتب الرقم.</p></div><div><h3>أفكار لمشاريعك</h3><p>نسب الإنجاز، حصص الفروع، نتائج الفرق.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: f7f67d2e-778e-9ad8-3ad3-6f65ef2c2c04
+
+	measure 'Head radialbar' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Radial Bar Chart</div><div class='s'>كيف أعرض ترتيبًا بشكل لافت؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 9eae4b7d-c204-78ad-abb1-955459fced7d
+
+	measure 'Lesson parallel' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>محاور عمودية متوازية، وكل خط عنصر يمر بقيمته على كل محور.</p></div><div><h3>متى تستخدمه؟</h3><p>لمقارنة عناصر بعدة مقاييس ذات وحدات مختلفة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Product وCategory وأربعة مقاييس</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف الحقول إلى Deneb.</li><li>الصق المواصفة من deneb/parallel.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>كل محور مقيس من أدنى قيمة إلى أعلاها، فالموضع نسبي.</p></div><div><h3>أفكار لمشاريعك</h3><p>مقارنة السيارات، الموردين، المرشحين.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: a25bd4fb-3c1c-8d24-0830-390db065cc62
+
+	measure 'Head parallel' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Parallel Coordinates</div><div class='s'>كيف أقارن بمقاييس كثيرة؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 1290ada5-2f6d-356d-d093-32b33b6f74ec
+
+	measure 'Lesson sunburst' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>حلقات متداخلة، كل حلقة مستوى أعمق من التصنيف.</p></div><div><h3>متى تستخدمه؟</h3><p>لعرض تصنيف من مستويين أو ثلاثة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Groups</b><span>Category ثم Product</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف المستويات بالترتيب إلى Groups.</li><li>ضع المقياس في Values.</li></ol></div><div class='wr'><h3>انتبه</h3><p>الشرائح الصغيرة تصعب قراءتها، فاكتف بثلاثة مستويات.</p></div><div><h3>أفكار لمشاريعك</h3><p>الميزانية، هيكل المخزون، أسباب الأعطال.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 13195bc2-1433-f462-0ead-808cbafe788c
+
+	measure 'Head sunburst' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Sunburst</div><div class='s'>كيف يتفرع الإجمالي؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: cade51d1-70df-976d-a323-3591afa05ae5
+
+	measure 'Lesson aster' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>حلقة عرض كل شريحة فيها مقياس، وطولها مقياس آخر.</p></div><div><h3>متى تستخدمه؟</h3><p>عندما تحتاج مقياسين لكل فئة في شكل واحد.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Category</b><span>Region</span></div><div class='fd'><b dir='auto'>Y الأول</b><span>Target Met %</span></div><div class='fd'><b dir='auto'>Y الثاني</b><span>Revenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع الفئات في Category.</li><li>أضف مقياس الطول ثم مقياس العرض إلى Y.</li></ol></div><div class='wr'><h3>انتبه</h3><p>اكتب للقارئ معنى الطول ومعنى العرض.</p></div><div><h3>أفكار لمشاريعك</h3><p>أداء الفروع مع حجمها، الجودة مع الوزن.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c7c831ba-e1a1-8bbb-5efb-929bfb76f04b
+
+	measure 'Head aster' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Aster Plot</div><div class='s'>ما الحصة وما الأداء معًا؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 60ec0770-5ac0-109a-3c2b-e74dbea42430
+
+	measure 'Lesson mekko' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>أعمدة مكدسة يتغير عرضها حسب حجم الفئة.</p></div><div><h3>متى تستخدمه؟</h3><p>عندما يهمك الحجم والنسبة معًا.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Category</b><span>Region</span></div><div class='fd'><b dir='auto'>Series</b><span>Category</span></div><div class='fd'><b dir='auto'>Y وWidth</b><span>Revenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع الفئات في Category والمكونات في Series.</li><li>ضع مقياس العرض في Width.</li></ol></div><div class='wr'><h3>انتبه</h3><p>قلل المكونات إلى 5 أو 6.</p></div><div><h3>أفكار لمشاريعك</h3><p>حصة السوق، الموازنة حسب الإدارة.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 6095a142-0809-e2eb-7bbe-9b39168fc252
+
+	measure 'Head mekko' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Mekko Chart</div><div class='s'>ما حجم الفئة وما تركيبها؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: dccc3e6f-fe06-5187-fdab-85162e8c1ca2
+
+	measure 'Lesson sankey' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>أشرطة تربط بين مجموعتين، وعرض الشريط هو الكمية.</p></div><div><h3>متى تستخدمه؟</h3><p>لتتبع توزيع كمية من مصدر إلى وجهة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Source</b><span>Category</span></div><div class='fd'><b dir='auto'>Destination</b><span>Channel</span></div><div class='fd'><b dir='auto'>Weight</b><span>Revenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع المصدر في Source والوجهة في Destination.</li><li>ضع المقياس في Weight.</li></ol></div><div class='wr'><h3>انتبه</h3><p>اجمع العناصر الصغيرة إذا زادت على 10 في كل جهة.</p></div><div><h3>أفكار لمشاريعك</h3><p>رحلة العميل، بنود الصرف، الطاقة.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 2e6c2fc5-4f63-0a7c-f854-1912d04a6696
+
+	measure 'Head sankey' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Sankey Diagram</div><div class='s'>من أين إلى أين تذهب الكميات؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: a9364ffb-eb3e-c11d-e4c6-9c92e0c7dba8
+
+	measure 'Lesson chord' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>دائرة تربط أطرافها أشرطة بقدر العلاقة.</p></div><div><h3>متى تستخدمه؟</h3><p>لاستكشاف العلاقات المتبادلة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>From</b><span>Region</span></div><div class='fd'><b dir='auto'>To</b><span>Category</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع المجموعة الأولى في From والثانية في To.</li><li>ضع المقياس في Values.</li></ol></div><div class='wr'><h3>انتبه</h3><p>يحتاج شرحًا للقارئ الجديد، فلا تستخدمه للأرقام الدقيقة.</p></div><div><h3>أفكار لمشاريعك</h3><p>التنقل بين المدن، التعاون بين الإدارات.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 273a5e13-34bb-b62e-e14f-46409e6a6801
+
+	measure 'Head chord' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Chord Diagram</div><div class='s'>ما قوة العلاقة بين مجموعتين؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 28c4ae38-cf3a-dfd6-fcf7-937383edfb58
+
+	measure 'Lesson force' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>شبكة نقاط وخطوط تتوزع تلقائيًا.</p></div><div><h3>متى تستخدمه؟</h3><p>لاستكشاف شبكة علاقات.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Source</b><span>From Page</span></div><div class='fd'><b dir='auto'>Target</b><span>To Page</span></div><div class='fd'><b dir='auto'>Weight</b><span>Clicks</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع طرفي العلاقة في Source وTarget.</li><li>أضف Weight ليؤثر في سمك الخط.</li></ol></div><div class='wr'><h3>انتبه</h3><p>يصبح غير مقروء مع مئات النقاط.</p></div><div><h3>أفكار لمشاريعك</h3><p>روابط الموقع، الموردون والمواد، اعتماد الأنظمة.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: fa595e95-7191-976e-3967-9b2de29d553a
+
+	measure 'Head force' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Force-Directed Graph</div><div class='s'>من يرتبط بمن؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: dfbf55f3-3162-d006-7060-a5c6a236e36e
+
+	measure 'Lesson waffle' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>شبكة من 100 مربع، كل مربع يمثل 1%.</p></div><div><h3>متى تستخدمه؟</h3><p>لشرح النسب لجمهور عام.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Category وRevenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف الحقلين إلى Deneb.</li><li>الصق المواصفة من deneb/waffle.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>الأرقام مقربة إلى أقرب 1%.</p></div><div><h3>أفكار لمشاريعك</h3><p>نتائج التصويت، فئات العملاء، نسبة الإنجاز.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 0b62fe99-0ebe-638e-653e-6ddb2f1a7967
+
+	measure 'Head waffle' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Waffle Chart</div><div class='s'>كم من كل مئة؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 8dfb3051-f91e-9a97-d61d-7f3be357d19a
+
+	measure 'Lesson waterfall' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>أعمدة معلقة تشرح الانتقال من رقم إلى رقم.</p></div><div><h3>متى تستخدمه؟</h3><p>لتفسير الفرق بين سنتين أو بين المخطط والفعلي.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Step وOrder وAmount وKind</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>جهز جدولًا بالخطوات والمبالغ وترتيبها.</li><li>الصق المواصفة من deneb/waterfall.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>ميز الزيادة والنقص والإجمالي بثلاثة ألوان.</p></div><div><h3>أفكار لمشاريعك</h3><p>تغير الربح، حركة المخزون، تعديل الميزانية.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 26752a22-5bcb-4acb-87ae-853e47990bcb
+
+	measure 'Head waterfall' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Waterfall Chart</div><div class='s'>ما الذي غير النتيجة؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: f3be63b7-f3f8-0450-7575-261c5a8624ec
+
+	measure 'Lesson histogram' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>أعمدة تعد كم عنصرًا يقع في كل نطاق.</p></div><div><h3>متى تستخدمه؟</h3><p>لفهم توزيع رقم واحد.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Spend</span></div><div class='fd'><b dir='auto'>Frequency</b><span>Customer Count</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع عمودًا رقميًا في Values.</li><li>غير عدد النطاقات Bins من Format.</li></ol></div><div class='wr'><h3>انتبه</h3><p>عدد النطاقات يغير الشكل كثيرًا، فجرب أكثر من عدد.</p></div><div><h3>أفكار لمشاريعك</h3><p>أعمار العملاء، مدة التوصيل، الرواتب.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 5efb6379-1d6e-7397-551c-680a88651950
+
+	measure 'Head histogram' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Histogram</div><div class='s'>كيف تتوزع القيم؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: b341160a-2447-131c-c573-8495fa4560d7
+
+	measure 'Lesson scatter' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>مخطط انتشار يضيف الصور والأشكال والخلفيات.</p></div><div><h3>متى تستخدمه؟</h3><p>لاكتشاف العلاقة بين مقياسين والحالات الشاذة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Category</b><span>Customer</span></div><div class='fd'><b dir='auto'>Series</b><span>Segment</span></div><div class='fd'><b dir='auto'>X</b><span>Average Visits</span></div><div class='fd'><b dir='auto'>Y</b><span>Average Spend</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع العنصر في Category.</li><li>ضع مقياسًا في X وآخر في Y.</li></ol></div><div class='wr'><h3>انتبه</h3><p>الارتباط بين مقياسين لا يعني أن أحدهما سبب الآخر.</p></div><div><h3>أفكار لمشاريعك</h3><p>السعر والطلب، الخبرة والراتب، الخطر والأثر.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 3681c464-06e4-339c-1349-2e1319f92bd7
+
+	measure 'Head scatter' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Enhanced Scatter</div><div class='s'>من يخرج عن النمط؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: e94136d5-2848-ccfa-82de-6ac561f26ebf
+
+	measure 'Lesson heatmap' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>جدول تتلون خلاياه حسب القيمة.</p></div><div><h3>متى تستخدمه؟</h3><p>لمسح مؤشرات كثيرة بنظرة واحدة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Category</b><span>Region</span></div><div class='fd'><b dir='auto'>Y</b><span>أربعة مقاييس من 100</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع الصفوف في Category.</li><li>أضف المقاييس إلى Y.</li></ol></div><div class='wr'><h3>انتبه</h3><p>حوّل المقاييس إلى وحدة واحدة قبل مقارنة الألوان.</p></div><div><h3>أفكار لمشاريعك</h3><p>تقييم الفروع، نتائج الطلاب، مصفوفة المخاطر.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c69813a2-843e-af89-c1d3-6d107698636d
+
+	measure 'Head heatmap' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Table Heatmap</div><div class='s'>أين القيم المرتفعة؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 76f2eb4a-ff10-9788-19da-fc92841b6119
+
+	measure 'Lesson wordcloud' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>كلمات يكبر حجمها مع تكرارها.</p></div><div><h3>متى تستخدمه؟</h3><p>لنظرة أولى على نصوص كثيرة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Category</b><span>Word</span></div><div class='fd'><b dir='auto'>Values</b><span>Mentions</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع النص في Category.</li><li>ضع التكرار في Values.</li></ol></div><div class='wr'><h3>انتبه</h3><p>الكلمة الطويلة تبدو أكبر، فلا تستخدمه للمقارنة الدقيقة.</p></div><div><h3>أفكار لمشاريعك</h3><p>تعليقات العملاء، أسباب التذاكر، المهارات.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 9be424a1-2c92-8a2c-ba6f-79751dd263ad
+
+	measure 'Head wordcloud' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Word Cloud</div><div class='s'>ما الكلمات الأكثر تكرارًا؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 0007a300-80e7-a73c-0bcf-626ad409ecbc
+
+	measure 'Lesson boxplot' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>صندوق يضم نصف القيم الأوسط، وخط للوسيط، ونقاط للقيم الشاذة.</p></div><div><h3>متى تستخدمه؟</h3><p>لمقارنة التوزيع بين مجموعات.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Customer وSegment وSpend</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف الأعمدة إلى Deneb دون تجميع.</li><li>الصق المواصفة من deneb/boxplot.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>لا يظهر عدد العناصر، فاذكره إن كان صغيرًا.</p></div><div><h3>أفكار لمشاريعك</h3><p>الرواتب حسب القسم، زمن الاستجابة، الأسعار.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c38817fc-ecfd-d669-b3a2-c480d0f4f8a2
+
+	measure 'Head boxplot' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Box Plot</div><div class='s'>ما المدى المعتاد؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: b40d0a0b-2788-d74f-c54b-8eb3c682966c
+
+	measure 'Lesson violin' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>شكل يتسع حيث تكثر القيم ويضيق حيث تقل.</p></div><div><h3>متى تستخدمه؟</h3><p>عندما يخفي Box Plot وجود أكثر من قمة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Customer وSegment وSatisfaction</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف الأعمدة إلى Deneb.</li><li>الصق المواصفة من deneb/violin.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>المنحنى تقديري وقد يتجاوز القيم الفعلية قليلًا.</p></div><div><h3>أفكار لمشاريعك</h3><p>رضا العملاء، الدرجات، أوقات الانتظار.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c2de5fdf-c04a-cab8-59ab-34fb8499749c
+
+	measure 'Head violin' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Violin Plot</div><div class='s'>ما شكل التوزيع؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: e13ba5d2-98b7-6b36-6265-f855ea31fbe7
+
+	measure 'Lesson beeswarm' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>نقطة لكل عنصر، تتراص النقاط المتقاربة حول خط الوسط.</p></div><div><h3>متى تستخدمه؟</h3><p>لإظهار كل العناصر دون إخفاء أي منها.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Customer وSegment وSpend</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف الأعمدة إلى Deneb.</li><li>الصق المواصفة من deneb/beeswarm.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>يناسب بضع مئات من العناصر فقط.</p></div><div><h3>أفكار لمشاريعك</h3><p>الموظفون حسب الراتب، الطلبات حسب القيمة.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 32181083-6199-c3fb-a52f-ef8678de6641
+
+	measure 'Head beeswarm' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Beeswarm Plot</div><div class='s'>أين يقع كل عنصر؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 053e56fb-17a0-a9e9-3ea9-54ad877d2d10
+
+	measure 'Lesson punchcard' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>شبكة دوائر، ويكبر حجم الدائرة مع القيمة.</p></div><div><h3>متى تستخدمه؟</h3><p>لاكتشاف الأنماط حسب اليوم والساعة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Weekday وDay No وHour وVisits</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف الحقول إلى Deneb.</li><li>الصق المواصفة من deneb/punchcard.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>العين تقدر المساحات بصعوبة، فاستخدمه للأنماط لا للأرقام.</p></div><div><h3>أفكار لمشاريعك</h3><p>ساعات الذروة، المكالمات، الأعطال.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: f0fd65c1-d479-29c5-d292-e59b1140445e
+
+	measure 'Head punchcard' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Punch Card</div><div class='s'>متى يشتد الزحام؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 19d38a48-c46b-4277-f05e-ba593e94336d
+
+	measure 'Lesson stream' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>مساحات انسيابية حول محور وسطي.</p></div><div><h3>متى تستخدمه؟</h3><p>لعرض صعود الفئات وهبوطها عبر الزمن.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Category</b><span>Month Start</span></div><div class='fd'><b dir='auto'>Series</b><span>Category</span></div><div class='fd'><b dir='auto'>Y</b><span>Revenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع التاريخ في Category والفئات في Series.</li><li>ضع المقياس في Y.</li></ol></div><div class='wr'><h3>انتبه</h3><p>يصعب قراءة القيم الدقيقة، فاستخدمه للاتجاه العام.</p></div><div><h3>أفكار لمشاريعك</h3><p>اهتمامات الجمهور، أنواع الطلبات، مصادر الزيارات.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 8ef0b10d-e2e6-488e-8da2-46a8e85d78c9
+
+	measure 'Head stream' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Stream Graph</div><div class='s'>كيف تتغير المكونات؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 27ea1b7e-c067-3557-5241-501fff7034a0
+
+	measure 'Lesson pulse' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>خط زمني متحرك يتوقف عند الأحداث ويعرض شرحها.</p></div><div><h3>متى تستخدمه؟</h3><p>في العروض التقديمية.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Timestamp</b><span>Month Start</span></div><div class='fd'><b dir='auto'>Value</b><span>Revenue K</span></div><div class='fd'><b dir='auto'>Event</b><span>Peak Title وPeak Text</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع التاريخ والمقياس.</li><li>اكتب مقياسًا نصيًا يظهر عند الحدث فقط.</li><li>اضغط زر التشغيل أعلى الشكل.</li></ol></div><div class='wr'><h3>انتبه</h3><p>قوته في العرض الحي، ولا يناسب الطباعة.</p></div><div><h3>أفكار لمشاريعك</h3><p>قصة إطلاق منتج، أثر حملة، مراحل مشروع.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 6f9ba27d-aa16-9530-feee-27baf1cf1f81
+
+	measure 'Head pulse' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Pulse Chart</div><div class='s'>ماذا حدث ومتى؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 1daeb9dc-f933-4b0a-e208-16e1de91d4ff
+
+	measure 'Lesson linedot' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>خط عليه نقاط يكبر حجمها مع القيمة، ويمكن عرضه بحركة.</p></div><div><h3>متى تستخدمه؟</h3><p>لإظهار نمو رقم أمام الجمهور.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Date</b><span>Month Start</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع التاريخ في Date والمقياس في Values.</li><li>للحركة فعّل Animated من مجموعة Animation في Format.</li></ol></div><div class='wr'><h3>انتبه</h3><p>عند تفعيل الحركة يبقى الشكل فارغًا حتى تضغط زر التشغيل.</p></div><div><h3>أفكار لمشاريعك</h3><p>المستخدمون، الإنفاق الشهري، الإنتاج.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 59387951-400f-26ca-c413-2cacf02c8002
+
+	measure 'Head linedot' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Line Dot Chart</div><div class='s'>كيف ينمو الرقم؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 4d3848d4-a203-7443-b88a-cfa8d177cfd0
+
+	measure 'Lesson gantt' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>جدول زمني للمهام مع نسبة إنجاز كل مهمة.</p></div><div><h3>متى تستخدمه؟</h3><p>لمتابعة خطة مشروع.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Task</b><span>Task</span></div><div class='fd'><b dir='auto'>Legend</b><span>Team</span></div><div class='fd'><b dir='auto'>Start وEnd</b><span>تاريخا المهمة</span></div><div class='fd'><b dir='auto'>Completion</b><span>Task Progress</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع اسم المهمة وتاريخيها.</li><li>أضف نسبة الإنجاز من 0 إلى 1.</li></ol></div><div class='wr'><h3>انتبه</h3><p>اعرض المهام المهمة فقط إذا كانت الخطة طويلة.</p></div><div><h3>أفكار لمشاريعك</h3><p>خطط المشاريع، الصيانة، الإجازات.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 24f79ab9-7b6b-e03e-79e4-15a29bd97e59
+
+	measure 'Head gantt' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Gantt Chart</div><div class='s'>من يعمل على ماذا ومتى؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 3ddc4368-4fae-acee-e471-235fd7cc2f71
+
+	measure 'Lesson ridgeline' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>منحنيات متراكبة، منحنى لكل مجموعة.</p></div><div><h3>متى تستخدمه؟</h3><p>لمقارنة شكل النمط بين مجموعات كثيرة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Weekday وDay No وHour وVisits</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف الحقول إلى Deneb.</li><li>الصق المواصفة من deneb/ridgeline.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>التداخل يخفي بعض القيم، فزد المسافة إذا لزم.</p></div><div><h3>أفكار لمشاريعك</h3><p>الحرارة حسب الشهر، الحركة حسب اليوم.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 8be5f785-1086-f562-0cf1-696d8df99111
+
+	measure 'Head ridgeline' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Ridgeline Plot</div><div class='s'>كيف يتغير النمط بين الأيام؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 89013e40-b742-59a1-8b8f-dcdc638387a2
+
+	measure 'Lesson calendar' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>مربع لكل يوم في السنة يتلون حسب القيمة.</p></div><div><h3>متى تستخدمه؟</h3><p>لاكتشاف الأنماط اليومية والموسمية.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Day وVisitors</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف عمود تاريخ وقيمة إلى Deneb.</li><li>الصق المواصفة من deneb/calendar.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>اعرض سنة واحدة في كل مرة.</p></div><div><h3>أفكار لمشاريعك</h3><p>الحضور، المبيعات اليومية، الأعطال.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: d5a9c336-c39f-ada4-a1a3-18041136ad31
+
+	measure 'Head calendar' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Calendar Heatmap</div><div class='s'>أي الأيام كانت الأنشط؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 744fc75d-7b4a-3ee8-e793-8eaae26f4a30
+
+	measure 'Lesson slope' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>خط لكل عنصر بين نقطتين زمنيتين، وميله يوضح التغير.</p></div><div><h3>متى تستخدمه؟</h3><p>لمقارنة بداية ونهاية فقط.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Region وYear وRevenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف الحقول إلى Deneb.</li><li>الصق المواصفة من deneb/slope.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>يخفي ما حدث بين النقطتين.</p></div><div><h3>أفكار لمشاريعك</h3><p>حصة السوق، ترتيب الفروع، نتائج استبيانين.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: e1ac5ae6-9d77-a243-cd88-77cb1b4d315a
+
+	measure 'Head slope' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Slope Chart</div><div class='s'>من صعد ومن هبط؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 81f506f5-7dda-d2d3-8644-77a7cbc625d0
+
+	measure 'Lesson bump' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>خطوط تتبع ترتيب كل عنصر من فترة إلى أخرى.</p></div><div><h3>متى تستخدمه؟</h3><p>عندما يهمك الترتيب أكثر من القيمة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>Region وQuarter وRevenue K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>أضف الحقول إلى Deneb.</li><li>الصق المواصفة من deneb/bump.json.</li></ol></div><div class='wr'><h3>انتبه</h3><p>لا يوضح حجم الفارق بين المراكز.</p></div><div><h3>أفكار لمشاريعك</h3><p>ترتيب الفرق، المنتجات، الموردين.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 8dff18fe-551d-83f0-8bd0-9f812f6a8867
+
+	measure 'Head bump' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Bump Chart</div><div class='s'>كيف تغير الترتيب؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 9b0afbef-e57d-624e-91cc-b1f5e8b484af
+
+	measure 'Lesson tachometer' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>عداد بمؤشر ونطاقات ملونة.</p></div><div><h3>متى تستخدمه؟</h3><p>لرقم واحد له حدود معروفة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Value</b><span>Target Met %</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع المقياس في Value.</li><li>حدد بداية كل نطاق ولونه من Format.</li></ol></div><div class='wr'><h3>انتبه</h3><p>يأخذ مساحة كبيرة لرقم واحد، فلا تكثر منه.</p></div><div><h3>أفكار لمشاريعك</h3><p>رضا العملاء، استخدام الطاقة، مؤشر السلامة.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: fd50c968-e268-5a04-d548-7fa7e95409f6
+
+	measure 'Head tachometer' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Tachometer</div><div class='s'>هل نحن في النطاق الآمن؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 014a2511-2eb8-f3b3-b293-777e1bfae4b1
+
+	measure 'Lesson multikpi' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>مؤشر رئيسي كبير وتحته مؤشرات أصغر بخطوطها الزمنية.</p></div><div><h3>متى تستخدمه؟</h3><p>لصفحة تنفيذية بعدة مؤشرات لها تاريخ مشترك.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Date</b><span>Month Start</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue K وProfit K وTotal Units</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع التاريخ أولًا.</li><li>أضف من 3 إلى 5 مقاييس، والأول هو الرئيسي.</li></ol></div><div class='wr'><h3>انتبه</h3><p>لا يناسب مؤشرات بلا تاريخ.</p></div><div><h3>أفكار لمشاريعك</h3><p>لوحة الإدارة، التشغيل، خدمة العملاء.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 43511d86-7a12-1905-8c01-4e181272b010
+
+	measure 'Head multikpi' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Multi KPI</div><div class='s'>كيف حال كل مؤشراتي؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 14878b82-dff5-fc7b-b462-3aeafa8df059
+
+	measure 'Lesson dualkpi' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>مخططان صغيران فوق بعضهما على المحور الزمني نفسه.</p></div><div><h3>متى تستخدمه؟</h3><p>لمؤشرين مرتبطين في مساحة صغيرة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Axis</b><span>Month Start</span></div><div class='fd'><b dir='auto'>Top values</b><span>Revenue K</span></div><div class='fd'><b dir='auto'>Bottom values</b><span>Profit K</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع التاريخ في Axis.</li><li>ضع مقياسًا في كل جزء.</li></ol></div><div class='wr'><h3>انتبه</h3><p>لكل جزء مقياس رسم خاص به، فلا تقارن الارتفاعين.</p></div><div><h3>أفكار لمشاريعك</h3><p>الإيراد والربح، الزيارات والطلبات.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 549c4b20-8e2f-9780-0b32-815f1e222480
+
+	measure 'Head dualkpi' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Dual KPI</div><div class='s'>هل يتحرك مؤشران معًا؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c66f4e90-93db-c520-d40d-654297290717
+
+	measure 'Lesson powerkpi' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>خطوط زمنية مع القيمة الحالية والفرق في رأس الشكل.</p></div><div><h3>متى تستخدمه؟</h3><p>لعرض الفعلي والهدف والفرق معًا.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Axis</b><span>Month Start</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue M وTarget M</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع التاريخ في Axis والمقياسين في Values.</li><li>غير نوع الخط لكل سلسلة من Format.</li></ol></div><div class='wr'><h3>انتبه</h3><p>خياراته كثيرة، فابدأ بالإعدادات الأساسية.</p></div><div><h3>أفكار لمشاريعك</h3><p>المبيعات والهدف، المصروف والميزانية.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: bce0d3d6-3a9b-000d-4765-be3458d443fb
+
+	measure 'Head powerkpi' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Power KPI</div><div class='s'>أين نحن من الهدف؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: d4c7ece8-98a0-95b4-a207-11b0280033a6
+
+	measure 'Lesson timeline' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>فلتر زمني بشريط تسحبه، من السنة إلى اليوم.</p></div><div><h3>متى تستخدمه؟</h3><p>عندما يغير القارئ الفترة كثيرًا.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Time</b><span>Date من جدول Calendar</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع عمود تاريخ حقيقيًا.</li><li>اختر المستوى ثم اسحب طرفي الشريط.</li></ol></div><div class='wr'><h3>انتبه</h3><p>اربط جدول التقويم ببقية الجداول.</p></div><div><h3>أفكار لمشاريعك</h3><p>المبيعات، الحضور، الزيارات.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 8b8b4006-b992-7f4d-81ab-3f08524ec7c3
+
+	measure 'Head timeline' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Timeline Slicer</div><div class='s'>كيف أختار الفترة بالسحب؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: f62cd745-005c-47fb-4f92-cd54b83db7c8
+
+	measure 'Lesson chiclet' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>فلتر على شكل أزرار ملونة، ويقبل الصور.</p></div><div><h3>متى تستخدمه؟</h3><p>لخيارات قليلة يستخدمها القارئ كثيرًا.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Category</b><span>Category</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع الحقل في Category.</li><li>حدد عدد الأعمدة والألوان من Format.</li></ol></div><div class='wr'><h3>انتبه</h3><p>استخدم قائمة منسدلة إذا زادت الخيارات على 10.</p></div><div><h3>أفكار لمشاريعك</h3><p>الفروع، السنوات، شعارات المنتجات.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: e8d9ad04-fdf6-aa7f-f810-ed4bc2724476
+
+	measure 'Head chiclet' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Chiclet Slicer</div><div class='s'>كيف أجعل الفلتر أزرارًا؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 36fb1689-7c7c-2886-d03b-a2a71e5a4852
+
+	measure 'Lesson textfilter' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>مربع بحث يصفي الصفحة بالكلمة التي تكتبها.</p></div><div><h3>متى تستخدمه؟</h3><p>عندما تكون القائمة طويلة.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Field</b><span>Product</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>ضع عمودًا نصيًا في الحقل.</li><li>اكتب كلمة مثل Watch ثم اضغط Enter.</li></ol></div><div class='wr'><h3>انتبه</h3><p>يبحث عن النص كما هو مكتوب.</p></div><div><h3>أفكار لمشاريعك</h3><p>رقم الطلب، اسم العميل، وصف المنتج.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c93f27ea-45a8-9ea1-c2b9-749ab407f41d
+
+	measure 'Head textfilter' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>Text Filter</div><div class='s'>كيف أبحث بكلمة؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 958ea674-072c-9c53-108a-301bb4271308
+
+	measure 'Lesson html' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:right}ol{padding-right:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>ما هو؟</h3><p>يعرض أي تصميم HTML تكتبه داخل مقياس DAX.</p></div><div><h3>متى تستخدمه؟</h3><p>عندما لا يوجد شكل جاهز يحقق تصميمك.</p></div><div><h3>الحقول في هذا المثال</h3><div class='fd'><b dir='auto'>Values</b><span>مقياس Custom Card</span></div></div><div><h3>طريقة الاستخدام</h3><ol><li>اكتب مقياسًا يعيد نص HTML.</li><li>ضعه في Values.</li><li>افتح مقياس Custom Card لترى المثال.</li></ol></div><div class='wr'><h3>انتبه</h3><p>طول النص محدود بنحو 32 ألف حرف.</p></div><div><h3>أفكار لمشاريعك</h3><p>بطاقات المؤشرات، جداول ملونة، صفحات ترحيب.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 55956fba-d3e1-9a99-81dd-eb3a918fe859
+
+	measure 'Head html' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:rtl;text-align:left}</style><div class='w'><div class='t'>HTML Content</div><div class='s'>كيف أصمم بطاقة خاصة بي؟</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c6b00ebb-af35-c4ad-bd55-e170bc04eb62
+
+	measure 'Guide Index' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.r{position:relative;width:1440px;height:810px;background:radial-gradient(circle at 10% 0,#ffe3ef,transparent 36%),radial-gradient(circle at 92% 0,#bfe3ff,transparent 42%),#f2f9ff}.h{position:absolute;left:1280px;width:130px;height:116px;border-radius:16px;color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}.k{position:absolute;width:148px;height:116px;border-radius:14px;padding:11px 12px;background:#fff;border:1px solid #d5e4f8;border-top:5px solid;box-shadow:0 5px 12px #2b6cc014}.k b{display:block;direction:ltr;text-align:right;font-size:14.5px;line-height:1.25}.k p{font-size:13px;color:#3f4d6b;margin-top:7px;line-height:1.45}</style><div class='w r'><div style='position:absolute;right:30px;top:26px;width:1100px'><div style='font-size:40px;font-weight:700;color:#1a5fc4'>دليل أشكال Power BI</div><div style='font-size:18px;color:#3f4d6b;margin-top:8px'>40 شكلًا مجانيًا، لكل شكل صفحة تعمل ببيانات وهمية وشرح لمتى وكيف تستخدمه. اختر السؤال الذي تريد الإجابة عنه.</div></div><div class='h' style='top:158px;background:#2b8cff'>قارن</div><div class='k' style='left:1122px;top:158px;border-top-color:#2b8cff'><b>Tornado Chart</b><p>أيهما أكبر في كل فئة؟</p></div><div class='k' style='left:966px;top:158px;border-top-color:#2b8cff'><b>Bullet Chart</b><p>هل وصلنا إلى الهدف؟</p></div><div class='k' style='left:810px;top:158px;border-top-color:#2b8cff'><b>Radar Chart</b><p>هل الأداء متوازن؟</p></div><div class='k' style='left:654px;top:158px;border-top-color:#2b8cff'><b>Dot Plot</b><p>كيف أقارن بنقاط بدل الأعمدة؟</p></div><div class='k' style='left:498px;top:158px;border-top-color:#2b8cff'><b>Lollipop Chart</b><p>من في المقدمة؟</p></div><div class='k' style='left:342px;top:158px;border-top-color:#2b8cff'><b>Dumbbell Chart</b><p>كم تغير كل عنصر؟</p></div><div class='k' style='left:186px;top:158px;border-top-color:#2b8cff'><b>Radial Bar Chart</b><p>كيف أعرض ترتيبًا بشكل لافت؟</p></div><div class='k' style='left:30px;top:158px;border-top-color:#2b8cff'><b>Parallel Coordinates</b><p>كيف أقارن بمقاييس كثيرة؟</p></div><div class='h' style='top:286px;background:#ff7033'>أجزاء وتدفق</div><div class='k' style='left:1122px;top:286px;border-top-color:#ff7033'><b>Sunburst</b><p>كيف يتفرع الإجمالي؟</p></div><div class='k' style='left:966px;top:286px;border-top-color:#ff7033'><b>Aster Plot</b><p>ما الحصة وما الأداء معًا؟</p></div><div class='k' style='left:810px;top:286px;border-top-color:#ff7033'><b>Mekko Chart</b><p>ما حجم الفئة وما تركيبها؟</p></div><div class='k' style='left:654px;top:286px;border-top-color:#ff7033'><b>Sankey Diagram</b><p>من أين إلى أين تذهب الكميات؟</p></div><div class='k' style='left:498px;top:286px;border-top-color:#ff7033'><b>Chord Diagram</b><p>ما قوة العلاقة بين مجموعتين؟</p></div><div class='k' style='left:342px;top:286px;border-top-color:#ff7033'><b>Force-Directed Graph</b><p>من يرتبط بمن؟</p></div><div class='k' style='left:186px;top:286px;border-top-color:#ff7033'><b>Waffle Chart</b><p>كم من كل مئة؟</p></div><div class='k' style='left:30px;top:286px;border-top-color:#ff7033'><b>Waterfall Chart</b><p>ما الذي غير النتيجة؟</p></div><div class='h' style='top:414px;background:#00b09b'>توزيع وعلاقات</div><div class='k' style='left:1122px;top:414px;border-top-color:#00b09b'><b>Histogram</b><p>كيف تتوزع القيم؟</p></div><div class='k' style='left:966px;top:414px;border-top-color:#00b09b'><b>Enhanced Scatter</b><p>من يخرج عن النمط؟</p></div><div class='k' style='left:810px;top:414px;border-top-color:#00b09b'><b>Table Heatmap</b><p>أين القيم المرتفعة؟</p></div><div class='k' style='left:654px;top:414px;border-top-color:#00b09b'><b>Word Cloud</b><p>ما الكلمات الأكثر تكرارًا؟</p></div><div class='k' style='left:498px;top:414px;border-top-color:#00b09b'><b>Box Plot</b><p>ما المدى المعتاد؟</p></div><div class='k' style='left:342px;top:414px;border-top-color:#00b09b'><b>Violin Plot</b><p>ما شكل التوزيع؟</p></div><div class='k' style='left:186px;top:414px;border-top-color:#00b09b'><b>Beeswarm Plot</b><p>أين يقع كل عنصر؟</p></div><div class='k' style='left:30px;top:414px;border-top-color:#00b09b'><b>Punch Card</b><p>متى يشتد الزحام؟</p></div><div class='h' style='top:542px;background:#7a5cf0'>عبر الزمن</div><div class='k' style='left:1122px;top:542px;border-top-color:#7a5cf0'><b>Stream Graph</b><p>كيف تتغير المكونات؟</p></div><div class='k' style='left:966px;top:542px;border-top-color:#7a5cf0'><b>Pulse Chart</b><p>ماذا حدث ومتى؟</p></div><div class='k' style='left:810px;top:542px;border-top-color:#7a5cf0'><b>Line Dot Chart</b><p>كيف ينمو الرقم؟</p></div><div class='k' style='left:654px;top:542px;border-top-color:#7a5cf0'><b>Gantt Chart</b><p>من يعمل على ماذا ومتى؟</p></div><div class='k' style='left:498px;top:542px;border-top-color:#7a5cf0'><b>Ridgeline Plot</b><p>كيف يتغير النمط بين الأيام؟</p></div><div class='k' style='left:342px;top:542px;border-top-color:#7a5cf0'><b>Calendar Heatmap</b><p>أي الأيام كانت الأنشط؟</p></div><div class='k' style='left:186px;top:542px;border-top-color:#7a5cf0'><b>Slope Chart</b><p>من صعد ومن هبط؟</p></div><div class='k' style='left:30px;top:542px;border-top-color:#7a5cf0'><b>Bump Chart</b><p>كيف تغير الترتيب؟</p></div><div class='h' style='top:670px;background:#f0609e'>مؤشرات وفلاتر</div><div class='k' style='left:1122px;top:670px;border-top-color:#f0609e'><b>Tachometer</b><p>هل نحن في النطاق الآمن؟</p></div><div class='k' style='left:966px;top:670px;border-top-color:#f0609e'><b>Multi KPI</b><p>كيف حال كل مؤشراتي؟</p></div><div class='k' style='left:810px;top:670px;border-top-color:#f0609e'><b>Dual KPI</b><p>هل يتحرك مؤشران معًا؟</p></div><div class='k' style='left:654px;top:670px;border-top-color:#f0609e'><b>Power KPI</b><p>أين نحن من الهدف؟</p></div><div class='k' style='left:498px;top:670px;border-top-color:#f0609e'><b>Timeline Slicer</b><p>كيف أختار الفترة بالسحب؟</p></div><div class='k' style='left:342px;top:670px;border-top-color:#f0609e'><b>Chiclet Slicer</b><p>كيف أجعل الفلتر أزرارًا؟</p></div><div class='k' style='left:186px;top:670px;border-top-color:#f0609e'><b>Text Filter</b><p>كيف أبحث بكلمة؟</p></div><div class='k' style='left:30px;top:670px;border-top-color:#f0609e'><b>HTML Content</b><p>كيف أصمم بطاقة خاصة بي؟</p></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 4c577f6d-7e99-41c9-ec58-bbb6465dd03a
+
+	measure 'Guide How' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:24px 34px}</style><div class='w'><div class='c'><h1 style='font-size:28px;color:#1a5fc4;margin-bottom:8px'>كيف تضيف شكلًا إلى تقريرك؟</h1><div style='display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2fa'><div style='flex:none;width:38px;height:38px;border-radius:50%;background:#2b8cff;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center'>1</div><div style='font-size:18px'>افتح لوحة Visualizations واضغط النقاط الثلاث، ثم Get more visuals.</div></div><div style='display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2fa'><div style='flex:none;width:38px;height:38px;border-radius:50%;background:#ff7033;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center'>2</div><div style='font-size:18px'>اكتب اسم الشكل كما يظهر في هذا الملف، وتأكد من اسم الناشر.</div></div><div style='display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2fa'><div style='flex:none;width:38px;height:38px;border-radius:50%;background:#00b09b;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center'>3</div><div style='font-size:18px'>اقرأ سطر السعر. عبارة Additional purchase may be required تعني أن بعض المزايا مدفوعة.</div></div><div style='display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2fa'><div style='flex:none;width:38px;height:38px;border-radius:50%;background:#f5a300;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center'>4</div><div style='font-size:18px'>فضّل الأشكال التي تحمل شارة Certified، فقد اختبرتها Microsoft.</div></div><div style='display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2fa'><div style='flex:none;width:38px;height:38px;border-radius:50%;background:#f0609e;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center'>5</div><div style='font-size:18px'>اضغط Add، ثم اسحب الحقول إلى خاناتها كما في صفحات الشرح.</div></div><div style='display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2fa'><div style='flex:none;width:38px;height:38px;border-radius:50%;background:#2f9e2f;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center'>6</div><div style='font-size:18px'>لأشكال Deneb: أضف الحقول، افتح Edit، اختر Vega-Lite، ثم الصق المواصفة من مجلد deneb.</div></div><h2 style='font-size:21px;color:#1a5fc4;margin:22px 0 6px'>مصادر الأشكال</h2><p style='font-size:16.5px;line-height:1.8;color:#3f4d6b'>25 شكلًا من Microsoft Corporation.</p><p style='font-size:16.5px;line-height:1.8;color:#3f4d6b'>HTML Content وDeneb من Daniel Marsh-Patrick ومساهمين في Deneb. رسمت 14 شكلًا في هذا الملف باستخدام Deneb.</p><p style='font-size:16.5px;line-height:1.8;color:#3f4d6b'>كل البيانات هنا وهمية، تولدها معادلات داخل الملف، ولا تمثل أي شركة أو شخص.</p><p style='font-size:16.5px;line-height:1.8;color:#3f4d6b'>إعداد Hussam Elkhawad: linkedin.com/in/hussam-elkhawad</p></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 10a9f4ed-85b6-9f79-aad3-c73727914b52
+
+	measure 'Custom Card' = VAR p = MIN(1, [Target Met %]) VAR arc = FORMAT(p * 565, "0") RETURN "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:rtl;text-align:right;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;background:linear-gradient(140deg,#fff 40%,#ffe0ed)}</style><div class='w' style='direction:ltr'><div class='c'><svg width='300' height='300' viewBox='0 0 240 240'><circle cx='120' cy='120' r='90' fill='none' stroke='#e6edf7' stroke-width='22'/><circle cx='120' cy='120' r='90' fill='none' stroke='#f0609e' stroke-width='22' stroke-linecap='round' stroke-dasharray='" & arc & " 565' transform='rotate(-90 120 120)'/><text x='120' y='132' text-anchor='middle' font-size='38' font-weight='700' fill='#22304f'>" & FORMAT([Target Met %], "0%") & "</text></svg><div style='font-size:26px;font-weight:700;margin-top:14px'>Target met</div><div style='font-size:18px;color:#5a6885;margin-top:6px'>" & FORMAT([Revenue K], "#,0") & " of " & FORMAT([Target K], "#,0") & " thousand</div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 9cf2cbc3-68aa-aaa3-aabc-62f89761e982
+
+	measure 'Task End' = MAX(Tasks[End])
+		formatString: yyyy-mm-dd
+		lineageTag: 2620c634-6a6f-5b53-89f3-2f6d2deb715f
+
+	measure 'Revenue M' = DIVIDE([Revenue K], 1000)
+		formatString: 0.00
+		lineageTag: e60263f4-4d32-325a-0124-0804e6eb407a
+
+	measure 'Target M' = DIVIDE([Target K], 1000)
+		formatString: 0.00
+		lineageTag: c8bc8fa9-ce40-76ac-2826-c2408bf311a0
+
+	column Note
+		dataType: string
+		isHidden
+		lineageTag: 700fe70c-2420-7241-985d-c4fd9f8c7f6f
+		summarizeBy: none
+		sourceColumn: Note
+
+	partition 'Guide Measures' = m
+		mode: import
+		source =
+				let
+				    T = #table(type table [Note = text], {{"Dummy data"}})
+				in
+				    T
+

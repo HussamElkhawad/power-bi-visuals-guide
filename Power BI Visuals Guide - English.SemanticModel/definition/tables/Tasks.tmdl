@@ -1,0 +1,48 @@
+table Tasks
+	lineageTag: 3e2c161e-5ec8-99db-d359-58f61f10cb2a
+
+	column Task
+		dataType: string
+		lineageTag: 8838bd9f-ae93-747e-c490-2ce4230c0bc6
+		summarizeBy: none
+		sourceColumn: Task
+
+	column Team
+		dataType: string
+		lineageTag: c29eb438-1131-8184-a23a-ae3c7a58d5eb
+		summarizeBy: none
+		sourceColumn: Team
+
+	column Start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e270ed06-7c28-e586-1cd6-13088b28b1e5
+		summarizeBy: none
+		sourceColumn: Start
+
+	column End
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b34ffcb9-59b3-be17-4a84-b11ae5f2bc03
+		summarizeBy: none
+		sourceColumn: End
+
+	column Progress
+		dataType: double
+		lineageTag: 214727e4-88d4-5fb3-44c4-1e770a4e4db4
+		summarizeBy: none
+		sourceColumn: Progress
+
+	partition Tasks = m
+		mode: import
+		source =
+				let
+				    T = #table(type table [Task = text, Team = text, Start = date, End = date, Progress = number], {
+				        {"Market research","Marketing",#date(2025,1,6),#date(2025,2,14),1},{"Requirements","Product",#date(2025,1,20),#date(2025,2,28),1},{"Wireframes","Design",#date(2025,2,10),#date(2025,3,21),1},
+				        {"Visual design","Design",#date(2025,3,10),#date(2025,4,25),1},{"Data model","Engineering",#date(2025,3,3),#date(2025,4,11),1},{"Backend","Engineering",#date(2025,4,7),#date(2025,7,18),0.85},
+				        {"Mobile app","Engineering",#date(2025,5,5),#date(2025,8,29),0.6},{"Content","Marketing",#date(2025,5,19),#date(2025,7,31),0.7},{"Payment setup","Product",#date(2025,6,2),#date(2025,7,11),0.5},
+				        {"User testing","Design",#date(2025,7,14),#date(2025,8,22),0.3},{"Security check","Engineering",#date(2025,8,4),#date(2025,9,12),0.1},{"Launch campaign","Marketing",#date(2025,8,18),#date(2025,10,17),0},
+				        {"Training","Product",#date(2025,9,1),#date(2025,9,26),0},{"Launch","Product",#date(2025,9,29),#date(2025,10,10),0}})
+				in
+				    T
+

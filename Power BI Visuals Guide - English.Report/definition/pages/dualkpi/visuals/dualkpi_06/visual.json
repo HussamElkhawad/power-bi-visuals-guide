@@ -1,0 +1,127 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "dualkpi_06",
+  "position": {
+    "width": 980,
+    "y": 76,
+    "z": 6000,
+    "x": 24,
+    "tabOrder": 6000,
+    "height": 710
+  },
+  "visual": {
+    "query": {
+      "queryState": {
+        "topvalues": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Guide Measures"
+                    }
+                  },
+                  "Property": "Revenue K"
+                }
+              },
+              "nativeQueryRef": "Revenue K",
+              "displayName": "Revenue",
+              "queryRef": "Guide Measures.Revenue K"
+            }
+          ]
+        },
+        "axis": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "Month Start"
+                }
+              },
+              "nativeQueryRef": "Month Start",
+              "active": true,
+              "queryRef": "Calendar.Month Start"
+            }
+          ]
+        },
+        "bottomvalues": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Guide Measures"
+                    }
+                  },
+                  "Property": "Profit K"
+                }
+              },
+              "nativeQueryRef": "Profit K",
+              "displayName": "Profit",
+              "queryRef": "Guide Measures.Profit K"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dualKpiProperties": [
+        {
+          "properties": {
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue and profit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue above, profit below (thousand)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue above, profit below (thousand)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualType": "PBI_CV_3C80B1F2_09AF_4123_8E99_C3CBC46B23E0",
+    "drillFilterOtherVisuals": true
+  }
+}

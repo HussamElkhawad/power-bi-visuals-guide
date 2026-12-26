@@ -1,0 +1,577 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "guide_measures.revenue_2024_k": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Revenue 2024 K"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2024": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Revenue 2024": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.revenue_2025_k": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Revenue 2025 K"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2025": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Revenue 2025": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.bullet_min": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Bullet Min"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Min": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.bullet_mark": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Bullet Mark"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.target_met_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Target Met %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Target met": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.bullet_max": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Bullet Max"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Max": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.revenue_k": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Revenue K"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Revenue": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.target_k": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Target K"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.total_units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Total Units"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Units": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.margin_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Margin %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Margin": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.clicks_total": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Clicks Total"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Clicks": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.customer_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Customer Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Customers": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.average_spend": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Average Spend"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Spend": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.average_visits": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Average Visits"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Visits": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.margin_score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Margin Score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Margin": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.target_score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Target Score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Target met": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.online_score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Online Score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Online share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.store_score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Store Score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Store share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.mentions_total": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Mentions Total"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mentions": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.peak_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Peak Text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Detail": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.peak_title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Peak Title"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Event": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.task_end": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Task End"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "End": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.task_progress": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Task Progress"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Progress": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.profit_k": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Profit K"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Profit": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.revenue_m": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Revenue M"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Revenue": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "guide_measures.target_m": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Guide Measures",
+			          "ConceptualProperty": "Target M"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

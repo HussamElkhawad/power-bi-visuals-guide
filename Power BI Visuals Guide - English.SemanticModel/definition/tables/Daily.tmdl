@@ -1,0 +1,27 @@
+table Daily
+	lineageTag: b89bb2c1-5e53-05bc-36cc-77dfa71118e5
+
+	column Day
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 57d04c98-7fb0-011c-98e8-55d188042dcb
+		summarizeBy: none
+		sourceColumn: Day
+
+	column Visitors
+		dataType: int64
+		lineageTag: ef2dbb0a-4b7f-dbe3-bd2f-aae63aec1d27
+		summarizeBy: none
+		sourceColumn: Visitors
+
+	partition Daily = m
+		mode: import
+		source =
+				let
+				    Rnd = (n as number) as number => let x = Number.Sin(n * 12.9898 + 78.233) * 43758.5453 in x - Number.RoundDown(x),
+				    Rows = List.Transform({0..364}, (i) => let d = Date.AddDays(#date(2025, 1, 1), i), w = Date.DayOfWeek(d, Day.Sunday)
+				        in {d, Number.Round(260 + 90 * Number.Sin(i / 58) + (if w >= 5 then 120 else 0) + 110 * Rnd(i + 1), 0)}),
+				    T = Table.FromRows(Rows, type table [Day = date, Visitors = Int64.Type])
+				in
+				    T
+

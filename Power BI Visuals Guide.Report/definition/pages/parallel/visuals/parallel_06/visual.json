@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "parallel_06",
+  "position": {
+    "x": 24,
+    "y": 76,
+    "z": 6000,
+    "height": 710,
+    "width": 980,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Product"
+                }
+              },
+              "queryRef": "Sales.Product",
+              "nativeQueryRef": "Product",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Category"
+                }
+              },
+              "queryRef": "Sales.Category",
+              "nativeQueryRef": "Category",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Guide Measures"
+                    }
+                  },
+                  "Property": "Revenue K"
+                }
+              },
+              "queryRef": "Guide Measures.Revenue K",
+              "nativeQueryRef": "Revenue K",
+              "active": false,
+              "displayName": "Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Guide Measures"
+                    }
+                  },
+                  "Property": "Total Units"
+                }
+              },
+              "queryRef": "Guide Measures.Total Units",
+              "nativeQueryRef": "Total Units",
+              "active": false,
+              "displayName": "Units"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Guide Measures"
+                    }
+                  },
+                  "Property": "Margin %"
+                }
+              },
+              "queryRef": "Guide Measures.Margin %",
+              "nativeQueryRef": "Margin %",
+              "active": false,
+              "displayName": "Margin"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Guide Measures"
+                    }
+                  },
+                  "Property": "Target Met %"
+                }
+              },
+              "queryRef": "Guide Measures.Target Met %",
+              "nativeQueryRef": "Target Met %",
+              "active": false,
+              "displayName": "Target met"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"transform\":[{\"fold\":[\"Revenue\",\"Units\",\"Margin\",\"Target met\"],\"as\":[\"Metric\",\"Value\"]},{\"joinaggregate\":[{\"op\":\"min\",\"field\":\"Value\",\"as\":\"lo\"},{\"op\":\"max\",\"field\":\"Value\",\"as\":\"hi\"}],\"groupby\":[\"Metric\"]},{\"calculate\":\"(datum.Value-datum.lo)/(datum.hi-datum.lo)\",\"as\":\"Position\"}],\"encoding\":{\"x\":{\"field\":\"Metric\",\"type\":\"nominal\",\"title\":null,\"sort\":[\"Revenue\",\"Units\",\"Margin\",\"Target met\"],\"axis\":{\"labelAngle\":0,\"grid\":true,\"labelFontSize\":14}},\"y\":{\"field\":\"Position\",\"type\":\"quantitative\",\"title\":\"Lowest to highest\",\"axis\":{\"labels\":false,\"grid\":false,\"ticks\":false}},\"color\":{\"field\":\"Category\",\"type\":\"nominal\",\"title\":null},\"detail\":{\"field\":\"Product\"}},\"layer\":[{\"mark\":{\"type\":\"line\",\"strokeWidth\":3,\"opacity\":0.75}},{\"mark\":{\"type\":\"circle\",\"size\":130,\"opacity\":1},\"encoding\":{\"tooltip\":[{\"field\":\"Product\"},{\"field\":\"Metric\"},{\"field\":\"Value\",\"type\":\"quantitative\",\"format\":\",.2f\"}]}}]}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"font\":\"Segoe UI\",\"range\":{\"category\":[\"#2b8cff\",\"#ff7033\",\"#00b09b\",\"#f5a300\",\"#f0609e\",\"#2f9e2f\",\"#7a5cf0\",\"#9aa8bf\"]},\"view\":{\"stroke\":null},\"axis\":{\"labelColor\":\"#5a6885\",\"titleColor\":\"#5a6885\",\"labelFontSize\":13,\"titleFontSize\":13,\"gridColor\":\"#e6edf7\",\"domainColor\":\"#dfe8f5\",\"tickColor\":\"#dfe8f5\"},\"legend\":{\"labelColor\":\"#22304f\",\"labelFontSize\":13,\"orient\":\"top\"},\"text\":{\"color\":\"#22304f\",\"fontSize\":13}}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Products compared on four measures'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Products compared on four measures'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

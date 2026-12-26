@@ -1,0 +1,47 @@
+table Customers
+	lineageTag: 3b147405-1860-e5ff-42cf-c9ee14ef926e
+
+	column Customer
+		dataType: string
+		lineageTag: f84d0772-1574-5d29-f033-7e74bb7ef1b3
+		summarizeBy: none
+		sourceColumn: Customer
+
+	column Segment
+		dataType: string
+		lineageTag: fce680ec-d604-5b52-d34c-4cf8debe113b
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column Spend
+		dataType: double
+		lineageTag: 60530a77-f7ad-d9ff-a0ce-78cf13fae571
+		summarizeBy: none
+		sourceColumn: Spend
+
+	column Visits
+		dataType: int64
+		lineageTag: 62f25fe3-bc5a-b4e7-7ad4-358d99308e36
+		summarizeBy: none
+		sourceColumn: Visits
+
+	column Satisfaction
+		dataType: double
+		lineageTag: b031307e-d4ac-b029-6ff9-1c258125e09f
+		summarizeBy: none
+		sourceColumn: Satisfaction
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Rnd = (n as number) as number => let x = Number.Sin(n * 12.9898 + 78.233) * 43758.5453 in x - Number.RoundDown(x),
+				    Seg = {{"New",120,45},{"Regular",230,70},{"Loyal",350,90},{"VIP",520,120}},
+				    Rows = List.Transform({1..240}, (i) =>
+				        let s = Seg{Number.Mod(i, 4)}, z = (Rnd(i) + Rnd(i + 300) + Rnd(i + 600) + Rnd(i + 900)) - 2,
+				            spend = List.Max({15, s{1} + s{2} * z * 1.6})
+				        in {"Customer " & Text.PadStart(Text.From(i), 3, "0"), s{0}, Number.Round(spend, 1), Number.Round(2 + spend / 28 + 6 * Rnd(i + 1200), 0), Number.Round(List.Min({10, 5 + Number.Mod(i, 4) * 0.9 + 2.4 * ((Rnd(i + 1500) + Rnd(i + 1800)) - 1)}), 1)}),
+				    T = Table.FromRows(Rows, type table [Customer = text, Segment = text, Spend = number, Visits = Int64.Type, Satisfaction = number])
+				in
+				    T
+

@@ -1,0 +1,285 @@
+#compare|قارن
+#parts|أجزاء وتدفق
+#spread|توزيع وعلاقات
+#time|عبر الزمن
+#kpi|مؤشرات وفلاتر
+@tornado|compare|Tornado Chart|أيهما أكبر في كل فئة؟|v
+what|أعمدة أفقية تنطلق من الوسط إلى جهتين، لمقارنة قيمتين لكل فئة.
+when|لمقارنة سنتين أو مجموعتين جنبًا إلى جنب.
+fields|Category: Product#Values: Revenue 2024 K وRevenue 2025 K
+steps|ضع الفئات في Category.#أضف مقياسين اثنين إلى Values.#شغل Data labels.
+care|لا يناسب أكثر من مقياسين.
+ideas|رجال ونساء، إيراد ومصروف، قبل وبعد.
+@bullet|compare|Bullet Chart|هل وصلنا إلى الهدف؟|v
+what|شريط للقيمة الفعلية مع علامة للهدف.
+when|لعرض أهداف كثيرة في مساحة صغيرة.
+fields|Category: Region#Value: Target Met %#Target Value: Bullet Mark
+steps|ضع القيمة في Value والهدف في Target Value.#حدد Minimum وMaximum لتوحيد المقياس.
+care|وحّد المقياس بين الأشرطة، وإلا كانت المقارنة مضللة.
+ideas|أهداف المبيعات، نسب الإنجاز، استهلاك الميزانية.
+@radar|compare|Radar Chart|هل الأداء متوازن؟|v
+what|شكل متعدد الأضلاع، كل زاوية فيه فئة والبعد عن المركز هو القيمة.
+when|لمقارنة سلسلتين على عدد قليل من المحاور.
+fields|Category: Region#Y: Revenue K وTarget K
+steps|ضع المحاور في Category.#أضف مقياسين إلى Y.
+care|استخدمه مع 5 إلى 8 محاور لها وحدة القياس نفسها.
+ideas|تقييم الموردين، مهارات الفريق، نضج الإدارات.
+@dot|compare|Dot Plot|كيف أقارن بنقاط بدل الأعمدة؟|v
+what|عمود من النقاط فوق كل فئة، يرتفع كلما زادت القيمة.
+when|لمقارنة سريعة بين فئات قليلة.
+fields|Category: Region#Values: Revenue K
+steps|ضع الفئات في Category والمقياس في Values.#شغل Data labels.
+care|عدد النقاط لا يساوي القيمة، والارتفاع قد لا يتناسب معها بدقة. اعتمد على الرقم.
+ideas|عدد الطلبات، الشكاوى، الحوادث.
+@lollipop|compare|Lollipop Chart|من في المقدمة؟|d
+what|خط رفيع ينتهي بنقطة، وهو بديل أخف من الأعمدة.
+when|لترتيب عناصر كثيرة دون ازدحام.
+fields|Values: Product وRevenue K
+steps|أضف الحقلين إلى Deneb.#الصق المواصفة من deneb/lollipop.json.
+care|ابدأ المحور من الصفر دائمًا.
+ideas|ترتيب الفروع، أعلى المنتجات، نتائج استبيان.
+@dumbbell|compare|Dumbbell Chart|كم تغير كل عنصر؟|d
+what|نقطتان لكل عنصر بينهما خط يوضح حجم الفرق.
+when|لإظهار الفرق بين فترتين لعناصر كثيرة.
+fields|Values: Product وRevenue 2024 K وRevenue 2025 K
+steps|أضف الحقول الثلاثة إلى Deneb.#الصق المواصفة من deneb/dumbbell.json.
+care|ميز الفترتين بلونين واضحين مع مفتاح.
+ideas|الرواتب، الأسعار قبل وبعد، الدرجات.
+@radialbar|compare|Radial Bar Chart|كيف أعرض ترتيبًا بشكل لافت؟|d
+what|أشرطة دائرية، كلما زادت القيمة زادت الزاوية.
+when|في العروض التي تحتاج شكلًا جذابًا لفئات قليلة.
+fields|Values: Region وRevenue K
+steps|أضف الحقلين إلى Deneb.#الصق المواصفة من deneb/radialbar.json.
+care|الشريط الخارجي يبدو أطول من حقيقته، فاكتب الرقم.
+ideas|نسب الإنجاز، حصص الفروع، نتائج الفرق.
+@parallel|compare|Parallel Coordinates|كيف أقارن بمقاييس كثيرة؟|d
+what|محاور عمودية متوازية، وكل خط عنصر يمر بقيمته على كل محور.
+when|لمقارنة عناصر بعدة مقاييس ذات وحدات مختلفة.
+fields|Values: Product وCategory وأربعة مقاييس
+steps|أضف الحقول إلى Deneb.#الصق المواصفة من deneb/parallel.json.
+care|كل محور مقيس من أدنى قيمة إلى أعلاها، فالموضع نسبي.
+ideas|مقارنة السيارات، الموردين، المرشحين.
+@sunburst|parts|Sunburst|كيف يتفرع الإجمالي؟|v
+what|حلقات متداخلة، كل حلقة مستوى أعمق من التصنيف.
+when|لعرض تصنيف من مستويين أو ثلاثة.
+fields|Groups: Category ثم Product#Values: Revenue K
+steps|أضف المستويات بالترتيب إلى Groups.#ضع المقياس في Values.
+care|الشرائح الصغيرة تصعب قراءتها، فاكتف بثلاثة مستويات.
+ideas|الميزانية، هيكل المخزون، أسباب الأعطال.
+@aster|parts|Aster Plot|ما الحصة وما الأداء معًا؟|v
+what|حلقة عرض كل شريحة فيها مقياس، وطولها مقياس آخر.
+when|عندما تحتاج مقياسين لكل فئة في شكل واحد.
+fields|Category: Region#Y الأول: Target Met %#Y الثاني: Revenue K
+steps|ضع الفئات في Category.#أضف مقياس الطول ثم مقياس العرض إلى Y.
+care|اكتب للقارئ معنى الطول ومعنى العرض.
+ideas|أداء الفروع مع حجمها، الجودة مع الوزن.
+@mekko|parts|Mekko Chart|ما حجم الفئة وما تركيبها؟|v
+what|أعمدة مكدسة يتغير عرضها حسب حجم الفئة.
+when|عندما يهمك الحجم والنسبة معًا.
+fields|Category: Region#Series: Category#Y وWidth: Revenue K
+steps|ضع الفئات في Category والمكونات في Series.#ضع مقياس العرض في Width.
+care|قلل المكونات إلى 5 أو 6.
+ideas|حصة السوق، الموازنة حسب الإدارة.
+@sankey|parts|Sankey Diagram|من أين إلى أين تذهب الكميات؟|v
+what|أشرطة تربط بين مجموعتين، وعرض الشريط هو الكمية.
+when|لتتبع توزيع كمية من مصدر إلى وجهة.
+fields|Source: Category#Destination: Channel#Weight: Revenue K
+steps|ضع المصدر في Source والوجهة في Destination.#ضع المقياس في Weight.
+care|اجمع العناصر الصغيرة إذا زادت على 10 في كل جهة.
+ideas|رحلة العميل، بنود الصرف، الطاقة.
+@chord|parts|Chord Diagram|ما قوة العلاقة بين مجموعتين؟|v
+what|دائرة تربط أطرافها أشرطة بقدر العلاقة.
+when|لاستكشاف العلاقات المتبادلة.
+fields|From: Region#To: Category#Values: Revenue K
+steps|ضع المجموعة الأولى في From والثانية في To.#ضع المقياس في Values.
+care|يحتاج شرحًا للقارئ الجديد، فلا تستخدمه للأرقام الدقيقة.
+ideas|التنقل بين المدن، التعاون بين الإدارات.
+@force|parts|Force-Directed Graph|من يرتبط بمن؟|v
+what|شبكة نقاط وخطوط تتوزع تلقائيًا.
+when|لاستكشاف شبكة علاقات.
+fields|Source: From Page#Target: To Page#Weight: Clicks
+steps|ضع طرفي العلاقة في Source وTarget.#أضف Weight ليؤثر في سمك الخط.
+care|يصبح غير مقروء مع مئات النقاط.
+ideas|روابط الموقع، الموردون والمواد، اعتماد الأنظمة.
+@waffle|parts|Waffle Chart|كم من كل مئة؟|d
+what|شبكة من 100 مربع، كل مربع يمثل 1%.
+when|لشرح النسب لجمهور عام.
+fields|Values: Category وRevenue K
+steps|أضف الحقلين إلى Deneb.#الصق المواصفة من deneb/waffle.json.
+care|الأرقام مقربة إلى أقرب 1%.
+ideas|نتائج التصويت، فئات العملاء، نسبة الإنجاز.
+@waterfall|parts|Waterfall Chart|ما الذي غير النتيجة؟|d
+what|أعمدة معلقة تشرح الانتقال من رقم إلى رقم.
+when|لتفسير الفرق بين سنتين أو بين المخطط والفعلي.
+fields|Values: Step وOrder وAmount وKind
+steps|جهز جدولًا بالخطوات والمبالغ وترتيبها.#الصق المواصفة من deneb/waterfall.json.
+care|ميز الزيادة والنقص والإجمالي بثلاثة ألوان.
+ideas|تغير الربح، حركة المخزون، تعديل الميزانية.
+@histogram|spread|Histogram|كيف تتوزع القيم؟|v
+what|أعمدة تعد كم عنصرًا يقع في كل نطاق.
+when|لفهم توزيع رقم واحد.
+fields|Values: Spend#Frequency: Customer Count
+steps|ضع عمودًا رقميًا في Values.#غير عدد النطاقات Bins من Format.
+care|عدد النطاقات يغير الشكل كثيرًا، فجرب أكثر من عدد.
+ideas|أعمار العملاء، مدة التوصيل، الرواتب.
+@scatter|spread|Enhanced Scatter|من يخرج عن النمط؟|v
+what|مخطط انتشار يضيف الصور والأشكال والخلفيات.
+when|لاكتشاف العلاقة بين مقياسين والحالات الشاذة.
+fields|Category: Customer#Series: Segment#X: Average Visits#Y: Average Spend
+steps|ضع العنصر في Category.#ضع مقياسًا في X وآخر في Y.
+care|الارتباط بين مقياسين لا يعني أن أحدهما سبب الآخر.
+ideas|السعر والطلب، الخبرة والراتب، الخطر والأثر.
+@heatmap|spread|Table Heatmap|أين القيم المرتفعة؟|v
+what|جدول تتلون خلاياه حسب القيمة.
+when|لمسح مؤشرات كثيرة بنظرة واحدة.
+fields|Category: Region#Y: أربعة مقاييس من 100
+steps|ضع الصفوف في Category.#أضف المقاييس إلى Y.
+care|حوّل المقاييس إلى وحدة واحدة قبل مقارنة الألوان.
+ideas|تقييم الفروع، نتائج الطلاب، مصفوفة المخاطر.
+@wordcloud|spread|Word Cloud|ما الكلمات الأكثر تكرارًا؟|v
+what|كلمات يكبر حجمها مع تكرارها.
+when|لنظرة أولى على نصوص كثيرة.
+fields|Category: Word#Values: Mentions
+steps|ضع النص في Category.#ضع التكرار في Values.
+care|الكلمة الطويلة تبدو أكبر، فلا تستخدمه للمقارنة الدقيقة.
+ideas|تعليقات العملاء، أسباب التذاكر، المهارات.
+@boxplot|spread|Box Plot|ما المدى المعتاد؟|d
+what|صندوق يضم نصف القيم الأوسط، وخط للوسيط، ونقاط للقيم الشاذة.
+when|لمقارنة التوزيع بين مجموعات.
+fields|Values: Customer وSegment وSpend
+steps|أضف الأعمدة إلى Deneb دون تجميع.#الصق المواصفة من deneb/boxplot.json.
+care|لا يظهر عدد العناصر، فاذكره إن كان صغيرًا.
+ideas|الرواتب حسب القسم، زمن الاستجابة، الأسعار.
+@violin|spread|Violin Plot|ما شكل التوزيع؟|d
+what|شكل يتسع حيث تكثر القيم ويضيق حيث تقل.
+when|عندما يخفي Box Plot وجود أكثر من قمة.
+fields|Values: Customer وSegment وSatisfaction
+steps|أضف الأعمدة إلى Deneb.#الصق المواصفة من deneb/violin.json.
+care|المنحنى تقديري وقد يتجاوز القيم الفعلية قليلًا.
+ideas|رضا العملاء، الدرجات، أوقات الانتظار.
+@beeswarm|spread|Beeswarm Plot|أين يقع كل عنصر؟|d
+what|نقطة لكل عنصر، تتراص النقاط المتقاربة حول خط الوسط.
+when|لإظهار كل العناصر دون إخفاء أي منها.
+fields|Values: Customer وSegment وSpend
+steps|أضف الأعمدة إلى Deneb.#الصق المواصفة من deneb/beeswarm.json.
+care|يناسب بضع مئات من العناصر فقط.
+ideas|الموظفون حسب الراتب، الطلبات حسب القيمة.
+@punchcard|spread|Punch Card|متى يشتد الزحام؟|d
+what|شبكة دوائر، ويكبر حجم الدائرة مع القيمة.
+when|لاكتشاف الأنماط حسب اليوم والساعة.
+fields|Values: Weekday وDay No وHour وVisits
+steps|أضف الحقول إلى Deneb.#الصق المواصفة من deneb/punchcard.json.
+care|العين تقدر المساحات بصعوبة، فاستخدمه للأنماط لا للأرقام.
+ideas|ساعات الذروة، المكالمات، الأعطال.
+@stream|time|Stream Graph|كيف تتغير المكونات؟|v
+what|مساحات انسيابية حول محور وسطي.
+when|لعرض صعود الفئات وهبوطها عبر الزمن.
+fields|Category: Month Start#Series: Category#Y: Revenue K
+steps|ضع التاريخ في Category والفئات في Series.#ضع المقياس في Y.
+care|يصعب قراءة القيم الدقيقة، فاستخدمه للاتجاه العام.
+ideas|اهتمامات الجمهور، أنواع الطلبات، مصادر الزيارات.
+@pulse|time|Pulse Chart|ماذا حدث ومتى؟|v
+what|خط زمني متحرك يتوقف عند الأحداث ويعرض شرحها.
+when|في العروض التقديمية.
+fields|Timestamp: Month Start#Value: Revenue K#Event: Peak Title وPeak Text
+steps|ضع التاريخ والمقياس.#اكتب مقياسًا نصيًا يظهر عند الحدث فقط.#اضغط زر التشغيل أعلى الشكل.
+care|قوته في العرض الحي، ولا يناسب الطباعة.
+ideas|قصة إطلاق منتج، أثر حملة، مراحل مشروع.
+@linedot|time|Line Dot Chart|كيف ينمو الرقم؟|v
+what|خط عليه نقاط يكبر حجمها مع القيمة، ويمكن عرضه بحركة.
+when|لإظهار نمو رقم أمام الجمهور.
+fields|Date: Month Start#Values: Revenue K
+steps|ضع التاريخ في Date والمقياس في Values.#للحركة فعّل Animated من مجموعة Animation في Format.
+care|عند تفعيل الحركة يبقى الشكل فارغًا حتى تضغط زر التشغيل.
+ideas|المستخدمون، الإنفاق الشهري، الإنتاج.
+@gantt|time|Gantt Chart|من يعمل على ماذا ومتى؟|v
+what|جدول زمني للمهام مع نسبة إنجاز كل مهمة.
+when|لمتابعة خطة مشروع.
+fields|Task: Task#Legend: Team#Start وEnd: تاريخا المهمة#Completion: Task Progress
+steps|ضع اسم المهمة وتاريخيها.#أضف نسبة الإنجاز من 0 إلى 1.
+care|اعرض المهام المهمة فقط إذا كانت الخطة طويلة.
+ideas|خطط المشاريع، الصيانة، الإجازات.
+@ridgeline|time|Ridgeline Plot|كيف يتغير النمط بين الأيام؟|d
+what|منحنيات متراكبة، منحنى لكل مجموعة.
+when|لمقارنة شكل النمط بين مجموعات كثيرة.
+fields|Values: Weekday وDay No وHour وVisits
+steps|أضف الحقول إلى Deneb.#الصق المواصفة من deneb/ridgeline.json.
+care|التداخل يخفي بعض القيم، فزد المسافة إذا لزم.
+ideas|الحرارة حسب الشهر، الحركة حسب اليوم.
+@calendar|time|Calendar Heatmap|أي الأيام كانت الأنشط؟|d
+what|مربع لكل يوم في السنة يتلون حسب القيمة.
+when|لاكتشاف الأنماط اليومية والموسمية.
+fields|Values: Day وVisitors
+steps|أضف عمود تاريخ وقيمة إلى Deneb.#الصق المواصفة من deneb/calendar.json.
+care|اعرض سنة واحدة في كل مرة.
+ideas|الحضور، المبيعات اليومية، الأعطال.
+@slope|time|Slope Chart|من صعد ومن هبط؟|d
+what|خط لكل عنصر بين نقطتين زمنيتين، وميله يوضح التغير.
+when|لمقارنة بداية ونهاية فقط.
+fields|Values: Region وYear وRevenue K
+steps|أضف الحقول إلى Deneb.#الصق المواصفة من deneb/slope.json.
+care|يخفي ما حدث بين النقطتين.
+ideas|حصة السوق، ترتيب الفروع، نتائج استبيانين.
+@bump|time|Bump Chart|كيف تغير الترتيب؟|d
+what|خطوط تتبع ترتيب كل عنصر من فترة إلى أخرى.
+when|عندما يهمك الترتيب أكثر من القيمة.
+fields|Values: Region وQuarter وRevenue K
+steps|أضف الحقول إلى Deneb.#الصق المواصفة من deneb/bump.json.
+care|لا يوضح حجم الفارق بين المراكز.
+ideas|ترتيب الفرق، المنتجات، الموردين.
+@tachometer|kpi|Tachometer|هل نحن في النطاق الآمن؟|v
+what|عداد بمؤشر ونطاقات ملونة.
+when|لرقم واحد له حدود معروفة.
+fields|Value: Target Met %
+steps|ضع المقياس في Value.#حدد بداية كل نطاق ولونه من Format.
+care|يأخذ مساحة كبيرة لرقم واحد، فلا تكثر منه.
+ideas|رضا العملاء، استخدام الطاقة، مؤشر السلامة.
+@multikpi|kpi|Multi KPI|كيف حال كل مؤشراتي؟|v
+what|مؤشر رئيسي كبير وتحته مؤشرات أصغر بخطوطها الزمنية.
+when|لصفحة تنفيذية بعدة مؤشرات لها تاريخ مشترك.
+fields|Date: Month Start#Values: Revenue K وProfit K وTotal Units
+steps|ضع التاريخ أولًا.#أضف من 3 إلى 5 مقاييس، والأول هو الرئيسي.
+care|لا يناسب مؤشرات بلا تاريخ.
+ideas|لوحة الإدارة، التشغيل، خدمة العملاء.
+@dualkpi|kpi|Dual KPI|هل يتحرك مؤشران معًا؟|v
+what|مخططان صغيران فوق بعضهما على المحور الزمني نفسه.
+when|لمؤشرين مرتبطين في مساحة صغيرة.
+fields|Axis: Month Start#Top values: Revenue K#Bottom values: Profit K
+steps|ضع التاريخ في Axis.#ضع مقياسًا في كل جزء.
+care|لكل جزء مقياس رسم خاص به، فلا تقارن الارتفاعين.
+ideas|الإيراد والربح، الزيارات والطلبات.
+@powerkpi|kpi|Power KPI|أين نحن من الهدف؟|v
+what|خطوط زمنية مع القيمة الحالية والفرق في رأس الشكل.
+when|لعرض الفعلي والهدف والفرق معًا.
+fields|Axis: Month Start#Values: Revenue M وTarget M
+steps|ضع التاريخ في Axis والمقياسين في Values.#غير نوع الخط لكل سلسلة من Format.
+care|خياراته كثيرة، فابدأ بالإعدادات الأساسية.
+ideas|المبيعات والهدف، المصروف والميزانية.
+@timeline|kpi|Timeline Slicer|كيف أختار الفترة بالسحب؟|v
+what|فلتر زمني بشريط تسحبه، من السنة إلى اليوم.
+when|عندما يغير القارئ الفترة كثيرًا.
+fields|Time: Date من جدول Calendar
+steps|ضع عمود تاريخ حقيقيًا.#اختر المستوى ثم اسحب طرفي الشريط.
+care|اربط جدول التقويم ببقية الجداول.
+ideas|المبيعات، الحضور، الزيارات.
+@chiclet|kpi|Chiclet Slicer|كيف أجعل الفلتر أزرارًا؟|v
+what|فلتر على شكل أزرار ملونة، ويقبل الصور.
+when|لخيارات قليلة يستخدمها القارئ كثيرًا.
+fields|Category: Category
+steps|ضع الحقل في Category.#حدد عدد الأعمدة والألوان من Format.
+care|استخدم قائمة منسدلة إذا زادت الخيارات على 10.
+ideas|الفروع، السنوات، شعارات المنتجات.
+@textfilter|kpi|Text Filter|كيف أبحث بكلمة؟|v
+what|مربع بحث يصفي الصفحة بالكلمة التي تكتبها.
+when|عندما تكون القائمة طويلة.
+fields|Field: Product
+steps|ضع عمودًا نصيًا في الحقل.#اكتب كلمة مثل Watch ثم اضغط Enter.
+care|يبحث عن النص كما هو مكتوب.
+ideas|رقم الطلب، اسم العميل، وصف المنتج.
+@html|kpi|HTML Content|كيف أصمم بطاقة خاصة بي؟|v
+what|يعرض أي تصميم HTML تكتبه داخل مقياس DAX.
+when|عندما لا يوجد شكل جاهز يحقق تصميمك.
+fields|Values: مقياس Custom Card
+steps|اكتب مقياسًا يعيد نص HTML.#ضعه في Values.#افتح مقياس Custom Card لترى المثال.
+care|طول النص محدود بنحو 32 ألف حرف.
+ideas|بطاقات المؤشرات، جداول ملونة، صفحات ترحيب.

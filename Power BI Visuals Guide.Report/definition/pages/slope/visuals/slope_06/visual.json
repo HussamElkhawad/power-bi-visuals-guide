@@ -1,0 +1,148 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "slope_06",
+  "position": {
+    "x": 24,
+    "y": 76,
+    "z": 6000,
+    "height": 710,
+    "width": 980,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "Sales.Region",
+              "nativeQueryRef": "Region",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "Calendar.Year",
+              "nativeQueryRef": "Year",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Guide Measures"
+                    }
+                  },
+                  "Property": "Revenue K"
+                }
+              },
+              "queryRef": "Guide Measures.Revenue K",
+              "nativeQueryRef": "Revenue K",
+              "active": false,
+              "displayName": "Revenue"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":590,\"transform\":[{\"filter\":\"datum.Year>=2024\"},{\"calculate\":\"datum.Region+''  ''+format(datum.Revenue,'',.0f'')\",\"as\":\"label\"}],\"encoding\":{\"x\":{\"field\":\"Year\",\"type\":\"ordinal\",\"title\":null,\"scale\":{\"padding\":0.35},\"axis\":{\"labelAngle\":0,\"labelFontSize\":16}},\"y\":{\"field\":\"Revenue\",\"type\":\"quantitative\",\"title\":null,\"scale\":{\"zero\":false},\"axis\":null},\"color\":{\"field\":\"Region\",\"type\":\"nominal\",\"legend\":null}},\"layer\":[{\"mark\":{\"type\":\"line\",\"strokeWidth\":5}},{\"mark\":{\"type\":\"circle\",\"size\":300,\"opacity\":1,\"tooltip\":true}},{\"transform\":[{\"filter\":\"datum.Year==2024\"}],\"mark\":{\"type\":\"text\",\"align\":\"right\",\"dx\":-16,\"fontSize\":15},\"encoding\":{\"text\":{\"field\":\"label\"}}},{\"transform\":[{\"filter\":\"datum.Year==2025\"}],\"mark\":{\"type\":\"text\",\"align\":\"left\",\"dx\":16,\"fontSize\":15},\"encoding\":{\"text\":{\"field\":\"label\"}}}]}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"font\":\"Segoe UI\",\"range\":{\"category\":[\"#2b8cff\",\"#ff7033\",\"#00b09b\",\"#f5a300\",\"#f0609e\",\"#2f9e2f\",\"#7a5cf0\",\"#9aa8bf\"]},\"view\":{\"stroke\":null},\"axis\":{\"labelColor\":\"#5a6885\",\"titleColor\":\"#5a6885\",\"labelFontSize\":13,\"titleFontSize\":13,\"gridColor\":\"#e6edf7\",\"domainColor\":\"#dfe8f5\",\"tickColor\":\"#dfe8f5\"},\"legend\":{\"labelColor\":\"#22304f\",\"labelFontSize\":13,\"orient\":\"top\"},\"text\":{\"color\":\"#22304f\",\"fontSize\":13}}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue by region: 2024 to 2025 (thousand)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue by region: 2024 to 2025 (thousand)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

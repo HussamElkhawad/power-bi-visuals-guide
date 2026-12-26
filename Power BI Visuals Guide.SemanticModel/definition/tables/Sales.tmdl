@@ -1,0 +1,82 @@
+table Sales
+	lineageTag: b709bf16-2f95-9a7c-a1f3-961b79a18328
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c8dfc6a9-bf55-18ef-8078-dbd8a32339c8
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Region
+		dataType: string
+		lineageTag: eddfdc31-658e-b29e-e1db-63f3dfc92a2c
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Category
+		dataType: string
+		lineageTag: b52c40b5-dba2-b137-2eba-e760c183b099
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Product
+		dataType: string
+		lineageTag: 2db969d4-671e-8745-0eb6-e9e8c6988b76
+		summarizeBy: none
+		sourceColumn: Product
+
+	column Channel
+		dataType: string
+		lineageTag: 86b182cb-673f-cc9c-5353-5663b3e12575
+		summarizeBy: none
+		sourceColumn: Channel
+
+	column Units
+		dataType: int64
+		lineageTag: 67b991b9-ba79-3949-2795-f01b37d92488
+		summarizeBy: none
+		sourceColumn: Units
+
+	column Revenue
+		dataType: double
+		lineageTag: 10ca7ff3-4f18-a7af-63a8-ec25ed540c68
+		summarizeBy: none
+		sourceColumn: Revenue
+
+	column Cost
+		dataType: double
+		lineageTag: c0d4029f-4588-2e2a-fdd2-37f871038f39
+		summarizeBy: none
+		sourceColumn: Cost
+
+	column Target
+		dataType: double
+		lineageTag: a159822d-9261-41f3-5ade-20738ad2e331
+		summarizeBy: none
+		sourceColumn: Target
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Rnd = (n as number) as number => let x = Number.Sin(n * 12.9898 + 78.233) * 43758.5453 in x - Number.RoundDown(x),
+				    Products = {{"Electronics","Headphones",60,95},{"Electronics","Smart Watch",140,48},{"Electronics","Speaker",85,55},{"Home","Coffee Maker",75,62},{"Home","Desk Lamp",32,88},{"Home","Air Purifier",160,26},{"Sports","Yoga Mat",24,120},{"Sports","Running Shoes",92,66},{"Sports","Water Bottle",15,170},{"Books","Cookbook",28,70},{"Books","Travel Guide",22,58},{"Books","Notebook",9,210}},
+				    Regions = {{"North",1.0},{"South",0.8},{"East",1.15},{"West",0.90},{"Central",0.88}},
+				    Channels = {{"Online",0.45,0.012},{"Store",0.40,-0.004},{"Partner",0.15,0.002}},
+				    Rows = List.Combine(List.Transform({0..35}, (m) => List.Combine(List.Transform({0..4}, (r) => List.Combine(List.Transform({0..11}, (p) => List.Transform({0..2}, (c) =>
+				        let
+				            k = m * 180 + r * 36 + p * 3 + c + 1,
+				            pr = Products{p}, re = Regions{r}, ch = Channels{c},
+				            season = 1 + 0.22 * Number.Sin((m + p) * 0.5236) + (if Number.Mod(m, 12) = 10 then 0.35 else 0),
+				            local = 1 + 0.24 * Number.Sin(m / 4 + r * 1.7),
+				            mix = 0.6 + 0.8 * Rnd(r * 31 + Number.RoundDown(p / 3) * 7 + 500), plan = mix * pr{3} * re{1} * ch{1} * (1 + ch{2} * m) * (1 + 0.010 * m),
+				            units = Number.Round(plan * season * local * (0.80 + 0.40 * Rnd(k)), 0),
+				            revenue = units * pr{2},
+				            cost = revenue * (0.52 + 0.20 * Rnd(p * 7 + 3) + 0.05 * Rnd(k + 9000)),
+				            target = plan * pr{2} * (1 + 0.22 * Number.Sin((m + p) * 0.5236)) * (0.94 + 0.12 * Rnd(r * 5 + 11))
+				        in {Date.AddDays(Date.AddMonths(#date(2023, 1, 1), m), Number.RoundDown(27 * Rnd(k + 5000))), re{0}, pr{0}, pr{1}, ch{0}, units, Number.Round(revenue, 2), Number.Round(cost, 2), Number.Round(target, 2)}))))))),
+				    T = Table.FromRows(Rows, type table [Date = date, Region = text, Category = text, Product = text, Channel = text, Units = Int64.Type, Revenue = number, Cost = number, Target = number])
+				in
+				    T
+

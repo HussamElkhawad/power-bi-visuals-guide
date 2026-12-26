@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.36163941535983,
+            "y": 25
+          },
+          "nodeIndex": "Guide Measures",
+          "nodeLineageTag": "bbfe6adf-44e5-43ac-ecd4-e8d5f6a96c4b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3616394153598,
+            "y": 87
+          },
+          "nodeIndex": "Bridge",
+          "nodeLineageTag": "fa94dd98-35f4-8b82-c876-7508783908d6",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.18475118062975,
+            "y": 23.675007367565129
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "3eb0ba1d-b0fc-2b07-9878-a3b0804527b4",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.3616394153598,
+            "y": 75
+          },
+          "nodeIndex": "Customers",
+          "nodeLineageTag": "3b147405-1860-e5ff-42cf-c9ee14ef926e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 28.740116544906812
+          },
+          "nodeIndex": "Daily",
+          "nodeLineageTag": "b89bb2c1-5e53-05bc-36cc-77dfa71118e5",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704.3616394153598,
+            "y": 87
+          },
+          "nodeIndex": "Hours",
+          "nodeLineageTag": "38600ed4-4c06-2dc9-9b86-8a6b2a2c7b6b",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988.3616394153598,
+            "y": 99
+          },
+          "nodeIndex": "Links",
+          "nodeLineageTag": "b62fc4ea-7a61-43c0-bac2-2c8d72e801b4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.36163941535972,
+            "y": -23
+          },
+          "nodeIndex": "Sales",
+          "nodeLineageTag": "b709bf16-2f95-9a7c-a1f3-961b79a18328",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272.3616394153596,
+            "y": 75
+          },
+          "nodeIndex": "Tasks",
+          "nodeLineageTag": "3e2c161e-5ec8-99db-d359-58f61f10cb2a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556.3616394153596,
+            "y": 111
+          },
+          "nodeIndex": "Words",
+          "nodeLineageTag": "5270e63e-953e-99b3-9db5-9cb59ee9474d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

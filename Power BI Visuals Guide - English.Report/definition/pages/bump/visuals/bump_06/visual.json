@@ -1,0 +1,148 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bump_06",
+  "position": {
+    "x": 24,
+    "y": 76,
+    "z": 6000,
+    "height": 710,
+    "width": 980,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "Sales.Region",
+              "nativeQueryRef": "Region",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "Quarter"
+                }
+              },
+              "queryRef": "Calendar.Quarter",
+              "nativeQueryRef": "Quarter",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Guide Measures"
+                    }
+                  },
+                  "Property": "Revenue K"
+                }
+              },
+              "queryRef": "Guide Measures.Revenue K",
+              "nativeQueryRef": "Revenue K",
+              "active": false,
+              "displayName": "Revenue"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"transform\":[{\"filter\":\"datum.Quarter>=''2024''\"},{\"window\":[{\"op\":\"rank\",\"as\":\"Rank\"}],\"sort\":[{\"field\":\"Revenue\",\"order\":\"descending\"}],\"groupby\":[\"Quarter\"]}],\"encoding\":{\"x\":{\"field\":\"Quarter\",\"type\":\"ordinal\",\"title\":null,\"axis\":{\"labelAngle\":0,\"grid\":false}},\"y\":{\"field\":\"Rank\",\"type\":\"ordinal\",\"title\":\"Rank by revenue\",\"axis\":{\"labelFontSize\":14}},\"color\":{\"field\":\"Region\",\"type\":\"nominal\",\"title\":null}},\"layer\":[{\"mark\":{\"type\":\"line\",\"strokeWidth\":7,\"interpolate\":\"monotone\",\"opacity\":0.8}},{\"mark\":{\"type\":\"circle\",\"size\":1100,\"opacity\":1,\"tooltip\":true}},{\"mark\":{\"type\":\"text\",\"color\":\"#ffffff\",\"fontWeight\":\"bold\",\"fontSize\":15},\"encoding\":{\"text\":{\"field\":\"Rank\"},\"color\":{\"value\":\"#ffffff\"}}}]}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"font\":\"Segoe UI\",\"range\":{\"category\":[\"#2b8cff\",\"#ff7033\",\"#00b09b\",\"#f5a300\",\"#f0609e\",\"#2f9e2f\",\"#7a5cf0\",\"#9aa8bf\"]},\"view\":{\"stroke\":null},\"axis\":{\"labelColor\":\"#5a6885\",\"titleColor\":\"#5a6885\",\"labelFontSize\":13,\"titleFontSize\":13,\"gridColor\":\"#e6edf7\",\"domainColor\":\"#dfe8f5\",\"tickColor\":\"#dfe8f5\"},\"legend\":{\"labelColor\":\"#22304f\",\"labelFontSize\":13,\"orient\":\"top\"},\"text\":{\"color\":\"#22304f\",\"fontSize\":13}}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Region rank by quarter'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Region rank by quarter'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

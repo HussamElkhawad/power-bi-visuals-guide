@@ -1,0 +1,539 @@
+table 'Guide Measures'
+	lineageTag: bbfe6adf-44e5-43ac-ecd4-e8d5f6a96c4b
+
+	measure 'Revenue K' = DIVIDE(SUM(Sales[Revenue]), 1000)
+		formatString: #,0
+		lineageTag: fe60b7a7-1926-614a-998f-d8710f41d1e2
+
+	measure 'Cost K' = DIVIDE(SUM(Sales[Cost]), 1000)
+		formatString: #,0
+		lineageTag: 625608f6-9ca9-247e-13af-c70735d4b6ac
+
+	measure 'Profit K' = [Revenue K] - [Cost K]
+		formatString: #,0
+		lineageTag: 6cc198ff-40be-d0ea-0cd4-86c92cba6962
+
+	measure 'Target K' = DIVIDE(SUM(Sales[Target]), 1000)
+		formatString: #,0
+		lineageTag: bee29c15-132f-1292-ebc5-43be3dbaa2c0
+
+	measure 'Revenue M' = DIVIDE([Revenue K], 1000)
+		formatString: 0.00
+		lineageTag: e60263f4-4d32-325a-0124-0804e6eb407a
+
+	measure 'Target M' = DIVIDE([Target K], 1000)
+		formatString: 0.00
+		lineageTag: c8bc8fa9-ce40-76ac-2826-c2408bf311a0
+
+	measure 'Total Units' = SUM(Sales[Units])
+		formatString: #,0
+		lineageTag: f912b91b-5065-97d9-5742-ec6c9ede1f3c
+
+	measure 'Margin %' = DIVIDE([Profit K], [Revenue K])
+		formatString: 0.0%
+		lineageTag: def75d0a-e4ce-ee04-914a-688b0691ce44
+
+	measure 'Target Met %' = DIVIDE([Revenue K], [Target K])
+		formatString: 0.0%
+		lineageTag: a006ef21-a032-8544-40f2-131a067b57e2
+
+	measure 'Revenue 2024 K' = CALCULATE([Revenue K], 'Calendar'[Year] = 2024)
+		formatString: #,0
+		lineageTag: eab7a481-3baa-5765-acb5-72a1524d1815
+
+	measure 'Revenue 2025 K' = CALCULATE([Revenue K], 'Calendar'[Year] = 2025)
+		formatString: #,0
+		lineageTag: 08458dcd-9dc9-9aa0-6bfc-1d3bffa76456
+
+	measure 'Bullet Min' = 0
+		formatString: 0%
+		lineageTag: 058a76cc-6524-54b1-237d-64c2a8b2f714
+
+	measure 'Bullet Mark' = 1
+		formatString: 0%
+		lineageTag: 7addb30c-23c7-0ee7-4b29-d0c768910e92
+
+	measure 'Bullet Max' = 1.3
+		formatString: 0%
+		lineageTag: e0b200f5-382b-6eda-69f6-3cf66e6e6a08
+
+	measure 'Margin Score' = ROUND(100 * [Margin %], 0)
+		formatString: 0
+		lineageTag: 92439f8a-29bd-8dea-4076-58b12c06367b
+
+	measure 'Target Score' = ROUND(100 * [Target Met %], 0)
+		formatString: 0
+		lineageTag: a0627001-8cf3-5106-6415-8c161280eb55
+
+	measure 'Online Score' = ROUND(100 * DIVIDE(CALCULATE([Revenue K], Sales[Channel] = "Online"), [Revenue K]), 0)
+		formatString: 0
+		lineageTag: ff2cf464-3077-eac7-ce01-e4e46f294653
+
+	measure 'Store Score' = ROUND(100 * DIVIDE(CALCULATE([Revenue K], Sales[Channel] = "Store"), [Revenue K]), 0)
+		formatString: 0
+		lineageTag: c8577b57-7e4c-4e35-8a25-f0a375b73cf9
+
+	measure 'Clicks Total' = SUM(Links[Clicks])
+		formatString: #,0
+		lineageTag: c53b907c-cb04-4d8f-96b7-f8a74a8007e2
+
+	measure 'Mentions Total' = SUM(Words[Mentions])
+		formatString: #,0
+		lineageTag: 05baf4dc-c731-4dfc-6a3c-a4e23fb5c29e
+
+	measure 'Customer Count' = COUNTROWS(Customers)
+		formatString: #,0
+		lineageTag: 06805888-5267-d5ba-2d91-fc04ca331507
+
+	measure 'Average Spend' = AVERAGE(Customers[Spend])
+		formatString: #,0
+		lineageTag: 07bd1372-a607-025a-f43e-6f3b276590ec
+
+	measure 'Average Visits' = AVERAGE(Customers[Visits])
+		formatString: 0.0
+		lineageTag: 81ef6ed8-1b6a-6a21-9695-43983a532f80
+
+	measure 'Task End' = MAX(Tasks[End])
+		formatString: yyyy-mm-dd
+		lineageTag: 2620c634-6a6f-5b53-89f3-2f6d2deb715f
+
+	measure 'Task Progress' = AVERAGE(Tasks[Progress])
+		formatString: 0%
+		lineageTag: 8676f323-0694-dd37-e080-0a6e3a817e8e
+
+	measure 'Peak Title' = IF([Revenue K] = MAXX(ALL('Calendar'[Month Start]), [Revenue K]) && [Revenue K] > 0, "Best month")
+		lineageTag: 380922e1-bc2e-d432-0ce3-e9798ae44a3f
+
+	measure 'Peak Text' = IF([Revenue K] = MAXX(ALL('Calendar'[Month Start]), [Revenue K]) && [Revenue K] > 0, FORMAT([Revenue K], "#,0") & " thousand")
+		lineageTag: 3aae2a9e-a724-f5ce-7fac-ca56476e54ae
+
+	measure 'Lesson tornado' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Horizontal bars that grow from the middle in two directions, to compare two values per category.</p></div><div><h3>When to use it</h3><p>To compare two years or two groups side by side.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Category</b><span>Product</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue 2024 K and Revenue 2025 K</span></div></div><div><h3>How to use it</h3><ol><li>Put the categories in Category.</li><li>Add exactly two measures to Values.</li><li>Turn on Data labels.</li></ol></div><div class='wr'><h3>Watch out</h3><p>It does not suit more than two measures.</p></div><div><h3>Ideas for your projects</h3><p>Men and women, income and expenses, before and after.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: ff39f207-35c7-72c7-aae6-bd69772df8bb
+
+	measure 'Head tornado' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Tornado Chart</div><div class='s'>Which side is bigger in each category?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 92d54e30-535b-85dd-917a-a48f0998753b
+
+	measure 'Lesson bullet' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A bar for the actual value with a mark for the target.</p></div><div><h3>When to use it</h3><p>To show many targets in a small space.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Category</b><span>Region</span></div><div class='fd'><b dir='auto'>Value</b><span>Target Met %</span></div><div class='fd'><b dir='auto'>Target Value</b><span>Bullet Mark</span></div></div><div><h3>How to use it</h3><ol><li>Put the actual value in Value and the target in Target Value.</li><li>Set Minimum and Maximum so all bars share one scale.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Use the same scale for every bar, or the comparison misleads.</p></div><div><h3>Ideas for your projects</h3><p>Sales targets, completion rates, budget use.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 55de57ef-8ade-f78c-8786-e2867931941b
+
+	measure 'Head bullet' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Bullet Chart</div><div class='s'>Did we reach the target?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 0308f57e-a7da-def3-d9ce-79a574804d52
+
+	measure 'Lesson radar' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A polygon where each corner is a category and the distance from the centre is the value.</p></div><div><h3>When to use it</h3><p>To compare two series on a small number of axes.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Category</b><span>Region</span></div><div class='fd'><b dir='auto'>Y</b><span>Revenue K and Target K</span></div></div><div><h3>How to use it</h3><ol><li>Put the axes in Category.</li><li>Add two measures to Y.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Use it with 5 to 8 axes that share the same unit.</p></div><div><h3>Ideas for your projects</h3><p>Supplier reviews, team skills, department maturity.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: ef2797a4-1d56-526c-4734-a9ba0ecd7728
+
+	measure 'Head radar' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Radar Chart</div><div class='s'>Is performance balanced?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 9a73809b-a6b6-301c-a1d9-34798bba9190
+
+	measure 'Lesson dot' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A column of dots above each category that rises as the value grows.</p></div><div><h3>When to use it</h3><p>For a quick comparison of a few categories.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Category</b><span>Region</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Put the categories in Category and the measure in Values.</li><li>Turn on Data labels.</li></ol></div><div class='wr'><h3>Watch out</h3><p>The number of dots is not the value, and the height may not match it exactly. Rely on the label.</p></div><div><h3>Ideas for your projects</h3><p>Orders, complaints, incidents.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c4913c25-bd4e-ae89-acd3-466deaf5f37a
+
+	measure 'Head dot' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Dot Plot</div><div class='s'>How do I compare with dots instead of bars?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 63fd0964-04bd-b37e-2d5c-97fa7f398ba5
+
+	measure 'Lesson lollipop' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A thin line that ends in a dot, a lighter alternative to bars.</p></div><div><h3>When to use it</h3><p>To rank many items without clutter.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Product and Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Add both fields to Deneb.</li><li>Paste the specification from deneb/lollipop.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Always start the axis at zero.</p></div><div><h3>Ideas for your projects</h3><p>Branch ranking, top products, survey results.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 2d418f29-106e-7a4e-a95c-ac62fb9f8b99
+
+	measure 'Head lollipop' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Lollipop Chart</div><div class='s'>Who is in the lead?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: bfbe65e0-9d85-94d1-9d58-0c1544b668e5
+
+	measure 'Lesson dumbbell' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Two dots per item, joined by a line that shows the size of the gap.</p></div><div><h3>When to use it</h3><p>To show the change between two periods for many items.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Product, Revenue 2024 K and Revenue 2025 K</span></div></div><div><h3>How to use it</h3><ol><li>Add the three fields to Deneb.</li><li>Paste the specification from deneb/dumbbell.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Give the two periods clearly different colours and a legend.</p></div><div><h3>Ideas for your projects</h3><p>Salaries, prices before and after, grades.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 353e250f-d132-e6e5-1c23-8ce5b77c304a
+
+	measure 'Head dumbbell' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Dumbbell Chart</div><div class='s'>How much did each item change?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 83f43b11-5899-2a69-e589-9b72763345f5
+
+	measure 'Lesson radialbar' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Circular bars: the larger the value, the wider the angle.</p></div><div><h3>When to use it</h3><p>In presentations that need an attractive shape for a few categories.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Region and Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Add both fields to Deneb.</li><li>Paste the specification from deneb/radialbar.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>The outer bar looks longer than it really is, so show the number.</p></div><div><h3>Ideas for your projects</h3><p>Completion rates, branch shares, team results.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: f7f67d2e-778e-9ad8-3ad3-6f65ef2c2c04
+
+	measure 'Head radialbar' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Radial Bar Chart</div><div class='s'>How do I make a ranking eye-catching?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 9eae4b7d-c204-78ad-abb1-955459fced7d
+
+	measure 'Lesson parallel' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #2b8cff;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Parallel vertical axes, where each line is an item that crosses every axis at its value.</p></div><div><h3>When to use it</h3><p>To compare items on several measures with different units.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Product, Category and four measures</span></div></div><div><h3>How to use it</h3><ol><li>Add the fields to Deneb.</li><li>Paste the specification from deneb/parallel.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Each axis runs from its lowest to its highest value, so positions are relative.</p></div><div><h3>Ideas for your projects</h3><p>Comparing cars, suppliers, candidates.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: a25bd4fb-3c1c-8d24-0830-390db065cc62
+
+	measure 'Head parallel' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Parallel Coordinates</div><div class='s'>How do I compare many measures?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 1290ada5-2f6d-356d-d093-32b33b6f74ec
+
+	measure 'Lesson sunburst' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Nested rings, each one a deeper level of the hierarchy.</p></div><div><h3>When to use it</h3><p>To show a hierarchy of two or three levels.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Groups</b><span>Category, then Product</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Add the levels to Groups in order.</li><li>Put the measure in Values.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Small slices are hard to read, so stop at three levels.</p></div><div><h3>Ideas for your projects</h3><p>Budget, stock structure, causes of faults.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 13195bc2-1433-f462-0ead-808cbafe788c
+
+	measure 'Head sunburst' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Sunburst</div><div class='s'>How does the total break down?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: cade51d1-70df-976d-a323-3591afa05ae5
+
+	measure 'Lesson aster' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A ring where the width of a slice is one measure and its length is another.</p></div><div><h3>When to use it</h3><p>When you need two measures per category in one shape.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Category</b><span>Region</span></div><div class='fd'><b dir='auto'>First Y</b><span>Target Met %</span></div><div class='fd'><b dir='auto'>Second Y</b><span>Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Put the categories in Category.</li><li>Add the length measure, then the width measure, to Y.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Tell the reader what length and width mean.</p></div><div><h3>Ideas for your projects</h3><p>Branch performance with size, quality with weight.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c7c831ba-e1a1-8bbb-5efb-929bfb76f04b
+
+	measure 'Head aster' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Aster Plot</div><div class='s'>What is the share, and how good is it?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 60ec0770-5ac0-109a-3c2b-e74dbea42430
+
+	measure 'Lesson mekko' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Stacked columns whose width changes with the size of the category.</p></div><div><h3>When to use it</h3><p>When size and share both matter.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Category</b><span>Region</span></div><div class='fd'><b dir='auto'>Series</b><span>Category</span></div><div class='fd'><b dir='auto'>Y and Width</b><span>Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Put the categories in Category and the parts in Series.</li><li>Put the width measure in Width.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Keep the parts to 5 or 6.</p></div><div><h3>Ideas for your projects</h3><p>Market share, budget by department.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 6095a142-0809-e2eb-7bbe-9b39168fc252
+
+	measure 'Head mekko' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Mekko Chart</div><div class='s'>How big is it, and what is it made of?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: dccc3e6f-fe06-5187-fdab-85162e8c1ca2
+
+	measure 'Lesson sankey' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Bands that link two groups; the width of a band is the amount.</p></div><div><h3>When to use it</h3><p>To follow how an amount is split from source to destination.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Source</b><span>Category</span></div><div class='fd'><b dir='auto'>Destination</b><span>Channel</span></div><div class='fd'><b dir='auto'>Weight</b><span>Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Put the source in Source and the destination in Destination.</li><li>Put the measure in Weight.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Combine small items if there are more than 10 on either side.</p></div><div><h3>Ideas for your projects</h3><p>Customer journey, spending items, energy.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 2e6c2fc5-4f63-0a7c-f854-1912d04a6696
+
+	measure 'Head sankey' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Sankey Diagram</div><div class='s'>Where do amounts come from and go?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: a9364ffb-eb3e-c11d-e4c6-9c92e0c7dba8
+
+	measure 'Lesson chord' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A circle whose edges are joined by bands as wide as the link.</p></div><div><h3>When to use it</h3><p>To explore links between groups.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>From</b><span>Region</span></div><div class='fd'><b dir='auto'>To</b><span>Category</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Put the first group in From and the second in To.</li><li>Put the measure in Values.</li></ol></div><div class='wr'><h3>Watch out</h3><p>New readers need an explanation. Do not use it for exact numbers.</p></div><div><h3>Ideas for your projects</h3><p>Travel between cities, work shared by departments.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 273a5e13-34bb-b62e-e14f-46409e6a6801
+
+	measure 'Head chord' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Chord Diagram</div><div class='s'>How strongly are two groups linked?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 28c4ae38-cf3a-dfd6-fcf7-937383edfb58
+
+	measure 'Lesson force' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A network of dots and lines that arranges itself.</p></div><div><h3>When to use it</h3><p>To explore a network of relations.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Source</b><span>From Page</span></div><div class='fd'><b dir='auto'>Target</b><span>To Page</span></div><div class='fd'><b dir='auto'>Weight</b><span>Clicks</span></div></div><div><h3>How to use it</h3><ol><li>Put the two ends of the link in Source and Target.</li><li>Add Weight to change the line thickness.</li></ol></div><div class='wr'><h3>Watch out</h3><p>It becomes unreadable with hundreds of dots.</p></div><div><h3>Ideas for your projects</h3><p>Website links, suppliers and materials, system dependencies.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: fa595e95-7191-976e-3967-9b2de29d553a
+
+	measure 'Head force' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Force-Directed Graph</div><div class='s'>Who is connected to whom?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: dfbf55f3-3162-d006-7060-a5c6a236e36e
+
+	measure 'Lesson waffle' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A grid of 100 squares, each worth 1%.</p></div><div><h3>When to use it</h3><p>To explain percentages to a general audience.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Category and Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Add both fields to Deneb.</li><li>Paste the specification from deneb/waffle.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Numbers are rounded to the nearest 1%.</p></div><div><h3>Ideas for your projects</h3><p>Vote results, customer groups, completion rate.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 0b62fe99-0ebe-638e-653e-6ddb2f1a7967
+
+	measure 'Head waffle' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Waffle Chart</div><div class='s'>How many in every hundred?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 8dfb3051-f91e-9a97-d61d-7f3be357d19a
+
+	measure 'Lesson waterfall' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #ff7033;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Floating columns that explain the move from one number to another.</p></div><div><h3>When to use it</h3><p>To explain the gap between two years, or between plan and actual.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Step, Order, Amount and Kind</span></div></div><div><h3>How to use it</h3><ol><li>Prepare a table with the steps, their amounts and their order.</li><li>Paste the specification from deneb/waterfall.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Use three colours for increase, decrease and total.</p></div><div><h3>Ideas for your projects</h3><p>Profit change, stock movement, budget revisions.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 26752a22-5bcb-4acb-87ae-853e47990bcb
+
+	measure 'Head waterfall' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Waterfall Chart</div><div class='s'>What changed the result?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: f3be63b7-f3f8-0450-7575-261c5a8624ec
+
+	measure 'Lesson histogram' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Columns that count how many items fall in each range.</p></div><div><h3>When to use it</h3><p>To understand the spread of one number.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Spend</span></div><div class='fd'><b dir='auto'>Frequency</b><span>Customer Count</span></div></div><div><h3>How to use it</h3><ol><li>Put a numeric column in Values.</li><li>Change the number of Bins in Format.</li></ol></div><div class='wr'><h3>Watch out</h3><p>The number of bins changes the shape a lot, so try more than one.</p></div><div><h3>Ideas for your projects</h3><p>Customer ages, delivery time, salaries.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 5efb6379-1d6e-7397-551c-680a88651950
+
+	measure 'Head histogram' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Histogram</div><div class='s'>How are the values spread?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: b341160a-2447-131c-c573-8495fa4560d7
+
+	measure 'Lesson scatter' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A scatter chart that adds images, shapes and backgrounds.</p></div><div><h3>When to use it</h3><p>To find the relation between two measures, and the outliers.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Category</b><span>Customer</span></div><div class='fd'><b dir='auto'>Series</b><span>Segment</span></div><div class='fd'><b dir='auto'>X</b><span>Average Visits</span></div><div class='fd'><b dir='auto'>Y</b><span>Average Spend</span></div></div><div><h3>How to use it</h3><ol><li>Put the item in Category.</li><li>Put one measure in X and another in Y.</li></ol></div><div class='wr'><h3>Watch out</h3><p>When two measures move together, one does not have to cause the other.</p></div><div><h3>Ideas for your projects</h3><p>Price and demand, experience and salary, risk and impact.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 3681c464-06e4-339c-1349-2e1319f92bd7
+
+	measure 'Head scatter' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Enhanced Scatter</div><div class='s'>Who breaks the pattern?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: e94136d5-2848-ccfa-82de-6ac561f26ebf
+
+	measure 'Lesson heatmap' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A table whose cells are coloured by value.</p></div><div><h3>When to use it</h3><p>To scan many indicators at a glance.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Category</b><span>Region</span></div><div class='fd'><b dir='auto'>Y</b><span>Four measures out of 100</span></div></div><div><h3>How to use it</h3><ol><li>Put the items in Category.</li><li>Add the measures to Y.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Convert the measures to one unit before you compare colours.</p></div><div><h3>Ideas for your projects</h3><p>Branch reviews, student results, risk matrix.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c69813a2-843e-af89-c1d3-6d107698636d
+
+	measure 'Head heatmap' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Table Heatmap</div><div class='s'>Where are the high values?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 76f2eb4a-ff10-9788-19da-fc92841b6119
+
+	measure 'Lesson wordcloud' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Words that grow with how often they appear.</p></div><div><h3>When to use it</h3><p>For a first look at a lot of text.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Category</b><span>Word</span></div><div class='fd'><b dir='auto'>Values</b><span>Mentions</span></div></div><div><h3>How to use it</h3><ol><li>Put the text in Category.</li><li>Put the count in Values.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Long words look bigger, so do not use it for exact comparison.</p></div><div><h3>Ideas for your projects</h3><p>Customer comments, ticket reasons, skills.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 9be424a1-2c92-8a2c-ba6f-79751dd263ad
+
+	measure 'Head wordcloud' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Word Cloud</div><div class='s'>Which words appear most?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 0007a300-80e7-a73c-0bcf-626ad409ecbc
+
+	measure 'Lesson boxplot' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A box holds the middle half of the values, a line marks the median, and dots mark outliers.</p></div><div><h3>When to use it</h3><p>To compare the spread of several groups.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Customer, Segment and Spend</span></div></div><div><h3>How to use it</h3><ol><li>Add the columns to Deneb without summarizing them.</li><li>Paste the specification from deneb/boxplot.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>It does not show how many items there are, so say so if there are few.</p></div><div><h3>Ideas for your projects</h3><p>Salaries by department, response time, prices.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c38817fc-ecfd-d669-b3a2-c480d0f4f8a2
+
+	measure 'Head boxplot' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Box Plot</div><div class='s'>What is the usual range?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: b40d0a0b-2788-d74f-c54b-8eb3c682966c
+
+	measure 'Lesson violin' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A shape that is wide where values are common and narrow where they are rare.</p></div><div><h3>When to use it</h3><p>When a box plot hides more than one peak.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Customer, Segment and Satisfaction</span></div></div><div><h3>How to use it</h3><ol><li>Add the columns to Deneb.</li><li>Paste the specification from deneb/violin.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>The curve is an estimate and can go slightly past the real values.</p></div><div><h3>Ideas for your projects</h3><p>Customer satisfaction, grades, waiting times.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c2de5fdf-c04a-cab8-59ab-34fb8499749c
+
+	measure 'Head violin' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Violin Plot</div><div class='s'>What shape is the spread?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: e13ba5d2-98b7-6b36-6265-f855ea31fbe7
+
+	measure 'Lesson beeswarm' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>One dot per item; dots with close values stack around the middle line.</p></div><div><h3>When to use it</h3><p>To show every item without hiding any.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Customer, Segment and Spend</span></div></div><div><h3>How to use it</h3><ol><li>Add the columns to Deneb.</li><li>Paste the specification from deneb/beeswarm.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>It suits a few hundred items at most.</p></div><div><h3>Ideas for your projects</h3><p>Employees by salary, orders by value.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 32181083-6199-c3fb-a52f-ef8678de6641
+
+	measure 'Head beeswarm' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Beeswarm Plot</div><div class='s'>Where does each item fall?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 053e56fb-17a0-a9e9-3ea9-54ad877d2d10
+
+	measure 'Lesson punchcard' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #00b09b;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A grid of circles that grow with the value.</p></div><div><h3>When to use it</h3><p>To find patterns by day and hour.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Weekday, Day No, Hour and Visits</span></div></div><div><h3>How to use it</h3><ol><li>Add the fields to Deneb.</li><li>Paste the specification from deneb/punchcard.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Areas are hard to judge by eye, so use it for patterns and not for numbers.</p></div><div><h3>Ideas for your projects</h3><p>Rush hours, phone calls, faults.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: f0fd65c1-d479-29c5-d292-e59b1140445e
+
+	measure 'Head punchcard' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Punch Card</div><div class='s'>When is it busiest?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 19d38a48-c46b-4277-f05e-ba593e94336d
+
+	measure 'Lesson stream' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Flowing areas around a central axis.</p></div><div><h3>When to use it</h3><p>To show categories rising and falling over time.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Category</b><span>Month Start</span></div><div class='fd'><b dir='auto'>Series</b><span>Category</span></div><div class='fd'><b dir='auto'>Y</b><span>Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Put the date in Category and the categories in Series.</li><li>Put the measure in Y.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Exact values are hard to read, so use it for the general trend.</p></div><div><h3>Ideas for your projects</h3><p>Audience interests, order types, traffic sources.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 8ef0b10d-e2e6-488e-8da2-46a8e85d78c9
+
+	measure 'Head stream' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Stream Graph</div><div class='s'>How do the parts change?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 27ea1b7e-c067-3557-5241-501fff7034a0
+
+	measure 'Lesson pulse' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>An animated timeline that stops at events and explains them.</p></div><div><h3>When to use it</h3><p>In presentations.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Timestamp</b><span>Month Start</span></div><div class='fd'><b dir='auto'>Value</b><span>Revenue K</span></div><div class='fd'><b dir='auto'>Event</b><span>Peak Title and Peak Text</span></div></div><div><h3>How to use it</h3><ol><li>Add the date and the measure.</li><li>Write a text measure that returns text only at an event.</li><li>Press the play button above the chart.</li></ol></div><div class='wr'><h3>Watch out</h3><p>It is made for live presenting and does not suit print.</p></div><div><h3>Ideas for your projects</h3><p>Product launch story, campaign effect, project stages.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 6f9ba27d-aa16-9530-feee-27baf1cf1f81
+
+	measure 'Head pulse' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Pulse Chart</div><div class='s'>What happened, and when?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 1daeb9dc-f933-4b0a-e208-16e1de91d4ff
+
+	measure 'Lesson linedot' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A line with dots that grow with the value. It can be animated.</p></div><div><h3>When to use it</h3><p>To show growth in front of an audience.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Date</b><span>Month Start</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Put the date in Date and the measure in Values.</li><li>To animate it, turn on Animated under Animation in Format.</li></ol></div><div class='wr'><h3>Watch out</h3><p>With animation on, the chart stays empty until you press play.</p></div><div><h3>Ideas for your projects</h3><p>Users, monthly spending, production.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 59387951-400f-26ca-c413-2cacf02c8002
+
+	measure 'Head linedot' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Line Dot Chart</div><div class='s'>How is the number growing?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 4d3848d4-a203-7443-b88a-cfa8d177cfd0
+
+	measure 'Lesson gantt' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A timeline of tasks with the progress of each one.</p></div><div><h3>When to use it</h3><p>To follow a project plan.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Task</b><span>Task</span></div><div class='fd'><b dir='auto'>Legend</b><span>Team</span></div><div class='fd'><b dir='auto'>Start and End</b><span>The two task dates</span></div><div class='fd'><b dir='auto'>Completion</b><span>Task Progress</span></div></div><div><h3>How to use it</h3><ol><li>Add the task name and its two dates.</li><li>Add progress as a number from 0 to 1.</li></ol></div><div class='wr'><h3>Watch out</h3><p>If the plan is long, show only the important tasks.</p></div><div><h3>Ideas for your projects</h3><p>Project plans, maintenance, leave.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 24f79ab9-7b6b-e03e-79e4-15a29bd97e59
+
+	measure 'Head gantt' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Gantt Chart</div><div class='s'>Who works on what, and when?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 3ddc4368-4fae-acee-e471-235fd7cc2f71
+
+	measure 'Lesson ridgeline' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Overlapping curves, one for each group.</p></div><div><h3>When to use it</h3><p>To compare the shape of a pattern across many groups.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Weekday, Day No, Hour and Visits</span></div></div><div><h3>How to use it</h3><ol><li>Add the fields to Deneb.</li><li>Paste the specification from deneb/ridgeline.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>The overlap hides some values, so add space if you need to.</p></div><div><h3>Ideas for your projects</h3><p>Temperature by month, traffic by day.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 8be5f785-1086-f562-0cf1-696d8df99111
+
+	measure 'Head ridgeline' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Ridgeline Plot</div><div class='s'>How does the pattern change by day?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 89013e40-b742-59a1-8b8f-dcdc638387a2
+
+	measure 'Lesson calendar' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>One square for each day of the year, coloured by value.</p></div><div><h3>When to use it</h3><p>To find daily and seasonal patterns.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Day and Visitors</span></div></div><div><h3>How to use it</h3><ol><li>Add a date column and a value to Deneb.</li><li>Paste the specification from deneb/calendar.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Show one year at a time.</p></div><div><h3>Ideas for your projects</h3><p>Attendance, daily sales, faults.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: d5a9c336-c39f-ada4-a1a3-18041136ad31
+
+	measure 'Head calendar' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Calendar Heatmap</div><div class='s'>Which days were busiest?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 744fc75d-7b4a-3ee8-e793-8eaae26f4a30
+
+	measure 'Lesson slope' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>One line per item between two points in time; the slope shows the change.</p></div><div><h3>When to use it</h3><p>To compare only a start and an end.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Region, Year and Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Add the fields to Deneb.</li><li>Paste the specification from deneb/slope.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>It hides what happened between the two points.</p></div><div><h3>Ideas for your projects</h3><p>Market share, branch ranking, two survey results.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: e1ac5ae6-9d77-a243-cd88-77cb1b4d315a
+
+	measure 'Head slope' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Slope Chart</div><div class='s'>Who went up and who went down?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 81f506f5-7dda-d2d3-8644-77a7cbc625d0
+
+	measure 'Lesson bump' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #7a5cf0;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Lines that follow the rank of each item from one period to the next.</p></div><div><h3>When to use it</h3><p>When rank matters more than value.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>Region, Quarter and Revenue K</span></div></div><div><h3>How to use it</h3><ol><li>Add the fields to Deneb.</li><li>Paste the specification from deneb/bump.json.</li></ol></div><div class='wr'><h3>Watch out</h3><p>It does not show how big the gap between ranks is.</p></div><div><h3>Ideas for your projects</h3><p>Ranking of teams, products, suppliers.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 8dff18fe-551d-83f0-8bd0-9f812f6a8867
+
+	measure 'Head bump' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Bump Chart</div><div class='s'>How did the ranking change?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 9b0afbef-e57d-624e-91cc-b1f5e8b484af
+
+	measure 'Lesson tachometer' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A gauge with a needle and coloured ranges.</p></div><div><h3>When to use it</h3><p>For one number with known limits.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Value</b><span>Target Met %</span></div></div><div><h3>How to use it</h3><ol><li>Put the measure in Value.</li><li>Set the start and colour of each range in Format.</li></ol></div><div class='wr'><h3>Watch out</h3><p>It takes a lot of space for one number, so use few of them.</p></div><div><h3>Ideas for your projects</h3><p>Customer satisfaction, energy use, safety index.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: fd50c968-e268-5a04-d548-7fa7e95409f6
+
+	measure 'Head tachometer' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Tachometer</div><div class='s'>Are we in the safe zone?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 014a2511-2eb8-f3b3-b293-777e1bfae4b1
+
+	measure 'Lesson multikpi' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>One large main indicator above smaller ones with their trend lines.</p></div><div><h3>When to use it</h3><p>For an executive page with several indicators that share a date.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Date</b><span>Month Start</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue K, Profit K and Total Units</span></div></div><div><h3>How to use it</h3><ol><li>Add the date first.</li><li>Add 3 to 5 measures. The first one is the main indicator.</li></ol></div><div class='wr'><h3>Watch out</h3><p>It does not suit indicators that have no date.</p></div><div><h3>Ideas for your projects</h3><p>Management page, operations, customer service.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 43511d86-7a12-1905-8c01-4e181272b010
+
+	measure 'Head multikpi' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Multi KPI</div><div class='s'>How are all my indicators doing?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 14878b82-dff5-fc7b-b462-3aeafa8df059
+
+	measure 'Lesson dualkpi' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Two small charts, one above the other, on the same time axis.</p></div><div><h3>When to use it</h3><p>For two related indicators in a small space.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Axis</b><span>Month Start</span></div><div class='fd'><b dir='auto'>Top values</b><span>Revenue K</span></div><div class='fd'><b dir='auto'>Bottom values</b><span>Profit K</span></div></div><div><h3>How to use it</h3><ol><li>Put the date in Axis.</li><li>Put one measure in each part.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Each part has its own scale, so do not compare their heights.</p></div><div><h3>Ideas for your projects</h3><p>Revenue and profit, visits and orders.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 549c4b20-8e2f-9780-0b32-815f1e222480
+
+	measure 'Head dualkpi' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Dual KPI</div><div class='s'>Do two indicators move together?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c66f4e90-93db-c520-d40d-654297290717
+
+	measure 'Lesson powerkpi' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Lines over time, with the current value and the gap at the top.</p></div><div><h3>When to use it</h3><p>To show actual, target and the gap together.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Axis</b><span>Month Start</span></div><div class='fd'><b dir='auto'>Values</b><span>Revenue M and Target M</span></div></div><div><h3>How to use it</h3><ol><li>Put the date in Axis and both measures in Values.</li><li>Change the line style of each series in Format.</li></ol></div><div class='wr'><h3>Watch out</h3><p>It has many options, so start with the basic settings.</p></div><div><h3>Ideas for your projects</h3><p>Sales and target, spending and budget.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: bce0d3d6-3a9b-000d-4765-be3458d443fb
+
+	measure 'Head powerkpi' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Power KPI</div><div class='s'>How close are we to the target?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: d4c7ece8-98a0-95b4-a207-11b0280033a6
+
+	measure 'Lesson timeline' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A date filter with a bar you drag, from years down to days.</p></div><div><h3>When to use it</h3><p>When readers change the period often.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Time</b><span>Date from the Calendar table</span></div></div><div><h3>How to use it</h3><ol><li>Add a real date column.</li><li>Choose the level, then drag the two ends of the bar.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Connect the calendar table to the other tables.</p></div><div><h3>Ideas for your projects</h3><p>Sales, attendance, visits.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 8b8b4006-b992-7f4d-81ab-3f08524ec7c3
+
+	measure 'Head timeline' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Timeline Slicer</div><div class='s'>How do I pick a period by dragging?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: f62cd745-005c-47fb-4f92-cd54b83db7c8
+
+	measure 'Lesson chiclet' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A filter made of coloured buttons, which can also show images.</p></div><div><h3>When to use it</h3><p>For a few choices that readers use often.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Category</b><span>Category</span></div></div><div><h3>How to use it</h3><ol><li>Put the field in Category.</li><li>Set the number of columns and the colours in Format.</li></ol></div><div class='wr'><h3>Watch out</h3><p>Use a dropdown list if there are more than 10 choices.</p></div><div><h3>Ideas for your projects</h3><p>Branches, years, product logos.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: e8d9ad04-fdf6-aa7f-f810-ed4bc2724476
+
+	measure 'Head chiclet' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Chiclet Slicer</div><div class='s'>How do I turn a filter into buttons?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 36fb1689-7c7c-2886-d03b-a2a71e5a4852
+
+	measure 'Lesson textfilter' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>A search box that filters the page by the word you type.</p></div><div><h3>When to use it</h3><p>When the list is long.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Field</b><span>Product</span></div></div><div><h3>How to use it</h3><ol><li>Put a text column in the field.</li><li>Type a word such as Watch, then press Enter.</li></ol></div><div class='wr'><h3>Watch out</h3><p>It looks for the text exactly as you type it.</p></div><div><h3>Ideas for your projects</h3><p>Order number, customer name, product description.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c93f27ea-45a8-9ea1-c2b9-749ab407f41d
+
+	measure 'Head textfilter' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>Text Filter</div><div class='s'>How do I search by word?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 958ea674-072c-9c53-108a-301bb4271308
+
+	measure 'Lesson html' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:20px;border-top:6px solid #f0609e;display:flex;flex-direction:column;justify-content:space-between}h3{font-size:15px;color:#1a5fc4;margin-bottom:4px}p,li,.fd{font-size:15.5px;line-height:1.6;color:#3f4d6b;text-align:left}ol{padding-left:20px}.fd{display:flex;gap:8px}.fd b{color:#22304f;white-space:nowrap}.wr{background:#fff6e0;border-radius:10px;padding:10px 14px}</style><div class='w'><div class='c'><div><h3>What is it?</h3><p>Shows any HTML design that you write inside a DAX measure.</p></div><div><h3>When to use it</h3><p>When no ready-made visual gives you the design you want.</p></div><div><h3>Fields in this example</h3><div class='fd'><b dir='auto'>Values</b><span>The Custom Card measure</span></div></div><div><h3>How to use it</h3><ol><li>Write a measure that returns HTML text.</li><li>Put it in Values.</li><li>Open the Custom Card measure to see the example.</li></ol></div><div class='wr'><h3>Watch out</h3><p>The text is limited to about 32 thousand characters.</p></div><div><h3>Ideas for your projects</h3><p>KPI cards, coloured tables, welcome pages.</p></div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 55956fba-d3e1-9a99-81dd-eb3a918fe859
+
+	measure 'Head html' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.t{font-size:26px;font-weight:700;direction:ltr;text-align:left}.s{font-size:15px;color:#5a6885;direction:ltr;text-align:left}</style><div class='w'><div class='t'>HTML Content</div><div class='s'>How do I design my own card?</div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: c6b00ebb-af35-c4ad-bd55-e170bc04eb62
+
+	measure 'Guide Index' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.r{position:relative;width:1440px;height:810px;background:radial-gradient(circle at 10% 0,#ffe3ef,transparent 36%),radial-gradient(circle at 92% 0,#bfe3ff,transparent 42%),#f2f9ff}.h{position:absolute;left:30px;width:130px;height:116px;border-radius:16px;color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}.k{position:absolute;width:148px;height:116px;border-radius:14px;padding:11px 12px;background:#fff;border:1px solid #d5e4f8;border-top:5px solid;box-shadow:0 5px 12px #2b6cc014}.k b{display:block;direction:ltr;text-align:left;font-size:14.5px;line-height:1.25}.k p{font-size:13px;color:#3f4d6b;margin-top:7px;line-height:1.45}</style><div class='w r'><div style='position:absolute;left:30px;top:26px;width:1100px'><div style='font-size:40px;font-weight:700;color:#1a5fc4'>Power BI Visuals Guide</div><div style='font-size:18px;color:#3f4d6b;margin-top:8px'>40 free visuals. Each has a working page with sample data and explains when and how to use it. Pick the question you want to answer.</div></div><div class='h' style='top:158px;background:#2b8cff'>Compare</div><div class='k' style='left:170px;top:158px;border-top-color:#2b8cff'><b>Tornado Chart</b><p>Which side is bigger in each category?</p></div><div class='k' style='left:326px;top:158px;border-top-color:#2b8cff'><b>Bullet Chart</b><p>Did we reach the target?</p></div><div class='k' style='left:482px;top:158px;border-top-color:#2b8cff'><b>Radar Chart</b><p>Is performance balanced?</p></div><div class='k' style='left:638px;top:158px;border-top-color:#2b8cff'><b>Dot Plot</b><p>How do I compare with dots instead of bars?</p></div><div class='k' style='left:794px;top:158px;border-top-color:#2b8cff'><b>Lollipop Chart</b><p>Who is in the lead?</p></div><div class='k' style='left:950px;top:158px;border-top-color:#2b8cff'><b>Dumbbell Chart</b><p>How much did each item change?</p></div><div class='k' style='left:1106px;top:158px;border-top-color:#2b8cff'><b>Radial Bar Chart</b><p>How do I make a ranking eye-catching?</p></div><div class='k' style='left:1262px;top:158px;border-top-color:#2b8cff'><b>Parallel Coordinates</b><p>How do I compare many measures?</p></div><div class='h' style='top:286px;background:#ff7033'>Parts and flow</div><div class='k' style='left:170px;top:286px;border-top-color:#ff7033'><b>Sunburst</b><p>How does the total break down?</p></div><div class='k' style='left:326px;top:286px;border-top-color:#ff7033'><b>Aster Plot</b><p>What is the share, and how good is it?</p></div><div class='k' style='left:482px;top:286px;border-top-color:#ff7033'><b>Mekko Chart</b><p>How big is it, and what is it made of?</p></div><div class='k' style='left:638px;top:286px;border-top-color:#ff7033'><b>Sankey Diagram</b><p>Where do amounts come from and go?</p></div><div class='k' style='left:794px;top:286px;border-top-color:#ff7033'><b>Chord Diagram</b><p>How strongly are two groups linked?</p></div><div class='k' style='left:950px;top:286px;border-top-color:#ff7033'><b>Force-Directed Graph</b><p>Who is connected to whom?</p></div><div class='k' style='left:1106px;top:286px;border-top-color:#ff7033'><b>Waffle Chart</b><p>How many in every hundred?</p></div><div class='k' style='left:1262px;top:286px;border-top-color:#ff7033'><b>Waterfall Chart</b><p>What changed the result?</p></div><div class='h' style='top:414px;background:#00b09b'>Spread and relations</div><div class='k' style='left:170px;top:414px;border-top-color:#00b09b'><b>Histogram</b><p>How are the values spread?</p></div><div class='k' style='left:326px;top:414px;border-top-color:#00b09b'><b>Enhanced Scatter</b><p>Who breaks the pattern?</p></div><div class='k' style='left:482px;top:414px;border-top-color:#00b09b'><b>Table Heatmap</b><p>Where are the high values?</p></div><div class='k' style='left:638px;top:414px;border-top-color:#00b09b'><b>Word Cloud</b><p>Which words appear most?</p></div><div class='k' style='left:794px;top:414px;border-top-color:#00b09b'><b>Box Plot</b><p>What is the usual range?</p></div><div class='k' style='left:950px;top:414px;border-top-color:#00b09b'><b>Violin Plot</b><p>What shape is the spread?</p></div><div class='k' style='left:1106px;top:414px;border-top-color:#00b09b'><b>Beeswarm Plot</b><p>Where does each item fall?</p></div><div class='k' style='left:1262px;top:414px;border-top-color:#00b09b'><b>Punch Card</b><p>When is it busiest?</p></div><div class='h' style='top:542px;background:#7a5cf0'>Over time</div><div class='k' style='left:170px;top:542px;border-top-color:#7a5cf0'><b>Stream Graph</b><p>How do the parts change?</p></div><div class='k' style='left:326px;top:542px;border-top-color:#7a5cf0'><b>Pulse Chart</b><p>What happened, and when?</p></div><div class='k' style='left:482px;top:542px;border-top-color:#7a5cf0'><b>Line Dot Chart</b><p>How is the number growing?</p></div><div class='k' style='left:638px;top:542px;border-top-color:#7a5cf0'><b>Gantt Chart</b><p>Who works on what, and when?</p></div><div class='k' style='left:794px;top:542px;border-top-color:#7a5cf0'><b>Ridgeline Plot</b><p>How does the pattern change by day?</p></div><div class='k' style='left:950px;top:542px;border-top-color:#7a5cf0'><b>Calendar Heatmap</b><p>Which days were busiest?</p></div><div class='k' style='left:1106px;top:542px;border-top-color:#7a5cf0'><b>Slope Chart</b><p>Who went up and who went down?</p></div><div class='k' style='left:1262px;top:542px;border-top-color:#7a5cf0'><b>Bump Chart</b><p>How did the ranking change?</p></div><div class='h' style='top:670px;background:#f0609e'>KPIs and filters</div><div class='k' style='left:170px;top:670px;border-top-color:#f0609e'><b>Tachometer</b><p>Are we in the safe zone?</p></div><div class='k' style='left:326px;top:670px;border-top-color:#f0609e'><b>Multi KPI</b><p>How are all my indicators doing?</p></div><div class='k' style='left:482px;top:670px;border-top-color:#f0609e'><b>Dual KPI</b><p>Do two indicators move together?</p></div><div class='k' style='left:638px;top:670px;border-top-color:#f0609e'><b>Power KPI</b><p>How close are we to the target?</p></div><div class='k' style='left:794px;top:670px;border-top-color:#f0609e'><b>Timeline Slicer</b><p>How do I pick a period by dragging?</p></div><div class='k' style='left:950px;top:670px;border-top-color:#f0609e'><b>Chiclet Slicer</b><p>How do I turn a filter into buttons?</p></div><div class='k' style='left:1106px;top:670px;border-top-color:#f0609e'><b>Text Filter</b><p>How do I search by word?</p></div><div class='k' style='left:1262px;top:670px;border-top-color:#f0609e'><b>HTML Content</b><p>How do I design my own card?</p></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 4c577f6d-7e99-41c9-ec58-bbb6465dd03a
+
+	measure 'Guide How' = "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{padding:24px 34px}</style><div class='w'><div class='c'><h1 style='font-size:28px;color:#1a5fc4;margin-bottom:8px'>How do you add a visual to your report?</h1><div style='display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2fa'><div style='flex:none;width:38px;height:38px;border-radius:50%;background:#2b8cff;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center'>1</div><div style='font-size:18px'>Open the Visualizations pane, select the three dots, then Get more visuals.</div></div><div style='display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2fa'><div style='flex:none;width:38px;height:38px;border-radius:50%;background:#ff7033;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center'>2</div><div style='font-size:18px'>Type the name of the visual as it appears in this file, and check the publisher.</div></div><div style='display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2fa'><div style='flex:none;width:38px;height:38px;border-radius:50%;background:#00b09b;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center'>3</div><div style='font-size:18px'>Read the price line. &quot;Additional purchase may be required&quot; means some features are paid.</div></div><div style='display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2fa'><div style='flex:none;width:38px;height:38px;border-radius:50%;background:#f5a300;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center'>4</div><div style='font-size:18px'>Prefer visuals with the Certified badge, which Microsoft has tested.</div></div><div style='display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2fa'><div style='flex:none;width:38px;height:38px;border-radius:50%;background:#f0609e;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center'>5</div><div style='font-size:18px'>Select Add, then drag the fields to their places as shown on the lesson pages.</div></div><div style='display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2fa'><div style='flex:none;width:38px;height:38px;border-radius:50%;background:#2f9e2f;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center'>6</div><div style='font-size:18px'>For Deneb visuals: add the fields, open Edit, choose Vega-Lite, then paste the specification from the deneb folder.</div></div><h2 style='font-size:21px;color:#1a5fc4;margin:22px 0 6px'>Credits</h2><p style='font-size:16.5px;line-height:1.8;color:#3f4d6b'>25 visuals are by Microsoft Corporation.</p><p style='font-size:16.5px;line-height:1.8;color:#3f4d6b'>HTML Content is by Daniel Marsh-Patrick, and Deneb is by Daniel Marsh-Patrick and contributors. 14 shapes in this file are drawn with Deneb.</p><p style='font-size:16.5px;line-height:1.8;color:#3f4d6b'>All data here is invented. Formulas inside the file generate it, and it does not represent any company or person.</p><p style='font-size:16.5px;line-height:1.8;color:#3f4d6b'>Prepared by Hussam Elkhawad: linkedin.com/in/hussam-elkhawad</p></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 10a9f4ed-85b6-9f79-aad3-c73727914b52
+
+	measure 'Custom Card' = VAR p = MIN(1, [Target Met %]) VAR arc = FORMAT(p * 565, "0") RETURN "<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;overflow:hidden}.w{direction:ltr;text-align:left;font-family:Segoe UI,Tahoma,sans-serif;color:#22304f;height:100vh;width:100%}.c{background:#fff;border:1px solid #dfe8f5;border-radius:14px;height:100%}.c{display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;background:linear-gradient(140deg,#fff 40%,#ffe0ed)}</style><div class='w' style='direction:ltr'><div class='c'><svg width='300' height='300' viewBox='0 0 240 240'><circle cx='120' cy='120' r='90' fill='none' stroke='#e6edf7' stroke-width='22'/><circle cx='120' cy='120' r='90' fill='none' stroke='#f0609e' stroke-width='22' stroke-linecap='round' stroke-dasharray='" & arc & " 565' transform='rotate(-90 120 120)'/><text x='120' y='132' text-anchor='middle' font-size='38' font-weight='700' fill='#22304f'>" & FORMAT([Target Met %], "0%") & "</text></svg><div style='font-size:26px;font-weight:700;margin-top:14px'>Target met</div><div style='font-size:18px;color:#5a6885;margin-top:6px'>" & FORMAT([Revenue K], "#,0") & " of " & FORMAT([Target K], "#,0") & " thousand</div></div></div>"
+		isHidden
+		displayFolder: Lessons
+		lineageTag: 9cf2cbc3-68aa-aaa3-aabc-62f89761e982
+
+	column Note
+		dataType: string
+		isHidden
+		lineageTag: 700fe70c-2420-7241-985d-c4fd9f8c7f6f
+		summarizeBy: none
+		sourceColumn: Note
+
+	partition 'Guide Measures' = m
+		mode: import
+		source =
+				let
+				    T = #table(type table [Note = text], {{"Dummy data"}})
+				in
+				    T
+

@@ -1,0 +1,147 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "beeswarm_06",
+  "position": {
+    "width": 980,
+    "y": 76,
+    "z": 6000,
+    "x": 24,
+    "tabOrder": 6000,
+    "height": 710
+  },
+  "visual": {
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Customers"
+                    }
+                  },
+                  "Property": "Customer"
+                }
+              },
+              "nativeQueryRef": "Customer",
+              "active": true,
+              "queryRef": "Customers.Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Customers"
+                    }
+                  },
+                  "Property": "Segment"
+                }
+              },
+              "nativeQueryRef": "Segment",
+              "active": true,
+              "queryRef": "Customers.Segment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Customers"
+                    }
+                  },
+                  "Property": "Spend"
+                }
+              },
+              "nativeQueryRef": "Spend",
+              "active": true,
+              "queryRef": "Customers.Spend"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"transform\":[{\"calculate\":\"round(datum.Spend/12)*12\",\"as\":\"bin\"},{\"window\":[{\"op\":\"row_number\",\"as\":\"n\"}],\"groupby\":[\"Segment\",\"bin\"]},{\"joinaggregate\":[{\"op\":\"count\",\"as\":\"all\"}],\"groupby\":[\"Segment\",\"bin\"]},{\"calculate\":\"datum.n-(datum.all+1)/2\",\"as\":\"shift\"}],\"mark\":{\"type\":\"circle\",\"size\":130,\"opacity\":0.85},\"encoding\":{\"x\":{\"field\":\"bin\",\"type\":\"quantitative\",\"title\":\"Spend per customer\"},\"y\":{\"field\":\"Segment\",\"type\":\"nominal\",\"title\":null,\"sort\":[\"New\",\"Regular\",\"Loyal\",\"VIP\"],\"axis\":{\"labelFontSize\":14}},\"yOffset\":{\"field\":\"shift\",\"type\":\"quantitative\",\"scale\":{\"domain\":[-6,6]}},\"color\":{\"field\":\"Segment\",\"type\":\"nominal\",\"legend\":null,\"sort\":[\"New\",\"Regular\",\"Loyal\",\"VIP\"]},\"tooltip\":[{\"field\":\"Customer\"},{\"field\":\"Spend\",\"type\":\"quantitative\",\"format\":\",.0f\"}]}}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"font\":\"Segoe UI\",\"range\":{\"category\":[\"#2b8cff\",\"#ff7033\",\"#00b09b\",\"#f5a300\",\"#f0609e\",\"#2f9e2f\",\"#7a5cf0\",\"#9aa8bf\"]},\"view\":{\"stroke\":null},\"axis\":{\"labelColor\":\"#5a6885\",\"titleColor\":\"#5a6885\",\"labelFontSize\":13,\"titleFontSize\":13,\"gridColor\":\"#e6edf7\",\"domainColor\":\"#dfe8f5\",\"tickColor\":\"#dfe8f5\"},\"legend\":{\"labelColor\":\"#22304f\",\"labelFontSize\":13,\"orient\":\"top\"},\"text\":{\"color\":\"#22304f\",\"fontSize\":13}}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every customer by spend'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every customer by spend'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "drillFilterOtherVisuals": true
+  }
+}

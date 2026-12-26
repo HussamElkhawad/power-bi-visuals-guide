@@ -1,0 +1,41 @@
+table Hours
+	lineageTag: 38600ed4-4c06-2dc9-9b86-8a6b2a2c7b6b
+
+	column Weekday
+		dataType: string
+		lineageTag: ee758417-6173-a89f-9d10-4a06f1ea7c5d
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: 'Day No'
+
+	column 'Day No'
+		dataType: int64
+		lineageTag: cf2c9ee8-7aaa-1aa0-2344-30857cad2267
+		summarizeBy: none
+		sourceColumn: Day No
+
+	column Hour
+		dataType: int64
+		lineageTag: eba1e348-dece-46cb-ff6f-5480f10b377a
+		summarizeBy: none
+		sourceColumn: Hour
+
+	column Visits
+		dataType: int64
+		lineageTag: f5ea0d5c-a4e9-dbbc-f128-a5e6efe0d564
+		summarizeBy: none
+		sourceColumn: Visits
+
+	partition Hours = m
+		mode: import
+		source =
+				let
+				    Rnd = (n as number) as number => let x = Number.Sin(n * 12.9898 + 78.233) * 43758.5453 in x - Number.RoundDown(x),
+				    Names = {"Sun","Mon","Tue","Wed","Thu","Fri","Sat"},
+				    Rows = List.Combine(List.Transform({0..6}, (d) => List.Transform({8..22}, (h) =>
+				        let a = Number.Exp(-Number.Power(h - 12 - d * 0.25, 2) / 5), b = Number.Exp(-Number.Power(h - 19 + d * 0.2, 2) / 4)
+				        in {Names{d}, d + 1, h, Number.Round(12 + 90 * a + (60 + d * 12) * b + 14 * Rnd(d * 15 + h), 0)}))),
+				    T = Table.FromRows(Rows, type table [Weekday = text, Day No = Int64.Type, Hour = Int64.Type, Visits = Int64.Type])
+				in
+				    T
+

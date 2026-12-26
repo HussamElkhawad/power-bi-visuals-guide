@@ -1,0 +1,36 @@
+table Bridge
+	lineageTag: fa94dd98-35f4-8b82-c876-7508783908d6
+
+	column Step
+		dataType: string
+		lineageTag: 2ae69a1c-bd52-b15a-1367-0702e10668a1
+		summarizeBy: none
+		sourceColumn: Step
+
+	column Order
+		dataType: int64
+		lineageTag: b9968f41-8004-3fe3-ccb2-19b7f97ec697
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Amount
+		dataType: double
+		lineageTag: ff8b6de3-4f4e-f9f4-44db-d9bd502c60e6
+		summarizeBy: none
+		sourceColumn: Amount
+
+	column Kind
+		dataType: string
+		lineageTag: 43deac81-a945-ec92-a969-fa76cfc6538c
+		summarizeBy: none
+		sourceColumn: Kind
+
+	partition Bridge = m
+		mode: import
+		source =
+				let
+				    T = #table(type table [Step = text, Order = Int64.Type, Amount = number, Kind = text], {
+				        {"Profit 2024",1,420,"Total"},{"New customers",2,135,"Change"},{"Higher prices",3,60,"Change"},{"Shipping",4,-48,"Change"},{"Discounts",5,-72,"Change"},{"New products",6,95,"Change"},{"Profit 2025",7,590,"Total"}})
+				in
+				    T
+

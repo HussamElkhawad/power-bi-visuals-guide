@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "waterfall_06",
+  "position": {
+    "width": 980,
+    "y": 76,
+    "z": 6000,
+    "x": 24,
+    "tabOrder": 6000,
+    "height": 710
+  },
+  "visual": {
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bridge"
+                    }
+                  },
+                  "Property": "Step"
+                }
+              },
+              "nativeQueryRef": "Step",
+              "active": true,
+              "queryRef": "Bridge.Step"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bridge"
+                    }
+                  },
+                  "Property": "Order"
+                }
+              },
+              "nativeQueryRef": "Order",
+              "active": true,
+              "queryRef": "Bridge.Order"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bridge"
+                    }
+                  },
+                  "Property": "Amount"
+                }
+              },
+              "nativeQueryRef": "Amount",
+              "active": true,
+              "queryRef": "Bridge.Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bridge"
+                    }
+                  },
+                  "Property": "Kind"
+                }
+              },
+              "nativeQueryRef": "Kind",
+              "active": true,
+              "queryRef": "Bridge.Kind"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"transform\":[{\"calculate\":\"datum.Kind==''Total''?(datum.Order==1?datum.Amount:0):datum.Amount\",\"as\":\"delta\"},{\"window\":[{\"op\":\"sum\",\"field\":\"delta\",\"as\":\"cum\"}],\"sort\":[{\"field\":\"Order\"}]},{\"calculate\":\"datum.Kind==''Total''?0:datum.cum-datum.Amount\",\"as\":\"start\"},{\"calculate\":\"datum.Kind==''Total''?datum.Amount:datum.cum\",\"as\":\"end\"},{\"calculate\":\"datum.Kind==''Total''?''Total'':datum.Amount>0?''Increase'':''Decrease''\",\"as\":\"Type\"},{\"calculate\":\"max(datum.start,datum.end)\",\"as\":\"high\"},{\"calculate\":\"format(datum.Amount,datum.Kind==''Total''?'',.0f'':''+,.0f'')\",\"as\":\"label\"}],\"encoding\":{\"x\":{\"field\":\"Step\",\"type\":\"nominal\",\"title\":null,\"sort\":{\"field\":\"Order\",\"op\":\"min\"},\"axis\":{\"labelAngle\":0}}},\"layer\":[{\"mark\":{\"type\":\"bar\",\"cornerRadius\":6,\"size\":80,\"tooltip\":true},\"encoding\":{\"y\":{\"field\":\"start\",\"type\":\"quantitative\",\"title\":\"Profit (thousand)\"},\"y2\":{\"field\":\"end\"},\"color\":{\"field\":\"Type\",\"type\":\"nominal\",\"title\":null,\"scale\":{\"domain\":[\"Total\",\"Increase\",\"Decrease\"],\"range\":[\"#2b8cff\",\"#2f9e2f\",\"#ff7033\"]}}}},{\"mark\":{\"type\":\"text\",\"dy\":-12,\"fontSize\":14},\"encoding\":{\"y\":{\"field\":\"high\",\"type\":\"quantitative\"},\"text\":{\"field\":\"label\",\"type\":\"nominal\"}}}]}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"font\":\"Segoe UI\",\"range\":{\"category\":[\"#2b8cff\",\"#ff7033\",\"#00b09b\",\"#f5a300\",\"#f0609e\",\"#2f9e2f\",\"#7a5cf0\",\"#9aa8bf\"]},\"view\":{\"stroke\":null},\"axis\":{\"labelColor\":\"#5a6885\",\"titleColor\":\"#5a6885\",\"labelFontSize\":13,\"titleFontSize\":13,\"gridColor\":\"#e6edf7\",\"domainColor\":\"#dfe8f5\",\"tickColor\":\"#dfe8f5\"},\"legend\":{\"labelColor\":\"#22304f\",\"labelFontSize\":13,\"orient\":\"top\"},\"text\":{\"color\":\"#22304f\",\"fontSize\":13}}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'From the profit of 2024 to the profit of 2025'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'From the profit of 2024 to the profit of 2025'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "drillFilterOtherVisuals": true
+  }
+}

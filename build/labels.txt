@@ -1,0 +1,25 @@
+title|دليل أشكال Power BI
+intro|40 شكلًا مجانيًا، لكل شكل صفحة تعمل ببيانات وهمية وشرح لمتى وكيف تستخدمه. اختر السؤال الذي تريد الإجابة عنه.
+what|ما هو؟
+when|متى تستخدمه؟
+fields|الحقول في هذا المثال
+steps|طريقة الاستخدام
+care|انتبه
+ideas|أفكار لمشاريعك
+home|الفهرس
+prev|السابق
+next|التالي
+how|كيف أضيف شكلًا؟
+howtitle|كيف تضيف شكلًا إلى تقريرك؟
+how1|افتح لوحة Visualizations واضغط النقاط الثلاث، ثم Get more visuals.
+how2|اكتب اسم الشكل كما يظهر في هذا الملف، وتأكد من اسم الناشر.
+how3|اقرأ سطر السعر. عبارة Additional purchase may be required تعني أن بعض المزايا مدفوعة.
+how4|فضّل الأشكال التي تحمل شارة Certified، فقد اختبرتها Microsoft.
+how5|اضغط Add، ثم اسحب الحقول إلى خاناتها كما في صفحات الشرح.
+how6|لأشكال Deneb: أضف الحقول، افتح Edit، اختر Vega-Lite، ثم الصق المواصفة من مجلد deneb.
+credit|مصادر الأشكال
+credit1|25 شكلًا من Microsoft Corporation.
+credit2|HTML Content وDeneb من Daniel Marsh-Patrick ومساهمين في Deneb. رسمت 14 شكلًا في هذا الملف باستخدام Deneb.
+credit3|كل البيانات هنا وهمية، تولدها معادلات داخل الملف، ولا تمثل أي شركة أو شخص.
+credit4|إعداد Hussam Elkhawad: linkedin.com/in/hussam-elkhawad
+author|Hussam Elkhawad | LinkedIn

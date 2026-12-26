@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Power BI Visuals Guide"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "29ea2ad1-ad1c-56a1-9d26-4aaefef4f693"
+  }
+}

@@ -1,0 +1,8 @@
+relationship 90c318ca-a5f0-1b7f-02fb-87efe00b63bc
+	fromColumn: Sales.Date
+	toColumn: Calendar.Date
+
+relationship 0f0598dd-4c56-fffd-e048-e31d3c220e45
+	fromColumn: Daily.Day
+	toColumn: Calendar.Date
+

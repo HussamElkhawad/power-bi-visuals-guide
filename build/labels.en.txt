@@ -1,0 +1,25 @@
+title|Power BI Visuals Guide
+intro|40 free visuals. Each has a working page with sample data and explains when and how to use it. Pick the question you want to answer.
+what|What is it?
+when|When to use it
+fields|Fields in this example
+steps|How to use it
+care|Watch out
+ideas|Ideas for your projects
+home|Index
+prev|Previous
+next|Next
+how|How to add a visual
+howtitle|How do you add a visual to your report?
+how1|Open the Visualizations pane, select the three dots, then Get more visuals.
+how2|Type the name of the visual as it appears in this file, and check the publisher.
+how3|Read the price line. "Additional purchase may be required" means some features are paid.
+how4|Prefer visuals with the Certified badge, which Microsoft has tested.
+how5|Select Add, then drag the fields to their places as shown on the lesson pages.
+how6|For Deneb visuals: add the fields, open Edit, choose Vega-Lite, then paste the specification from the deneb folder.
+credit|Credits
+credit1|25 visuals are by Microsoft Corporation.
+credit2|HTML Content is by Daniel Marsh-Patrick, and Deneb is by Daniel Marsh-Patrick and contributors. 14 shapes in this file are drawn with Deneb.
+credit3|All data here is invented. Formulas inside the file generate it, and it does not represent any company or person.
+credit4|Prepared by Hussam Elkhawad: linkedin.com/in/hussam-elkhawad
+author|Hussam Elkhawad on LinkedIn

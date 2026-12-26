@@ -1,0 +1,43 @@
+table Calendar
+	lineageTag: 3eb0ba1d-b0fc-2b07-9878-a3b0804527b4
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 0ed06d2e-7eba-34e7-a1c5-0ac06381b7ce
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		lineageTag: 16dc3759-de01-2ce2-2fbd-2dee681c5380
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 37ce4236-6b26-8457-7094-8a7fa62acf66
+		summarizeBy: none
+		sourceColumn: Month Start
+
+	column Quarter
+		dataType: string
+		lineageTag: 1b628f23-54a5-bb59-6fc9-8c8ef7ce0f1f
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Days = List.Dates(#date(2023, 1, 1), Duration.Days(#date(2025, 12, 31) - #date(2023, 1, 1)) + 1, #duration(1, 0, 0, 0)),
+				    T = Table.FromList(Days, Splitter.SplitByNothing(), type table [Date = date]),
+				    Y = Table.AddColumn(T, "Year", each Date.Year([Date]), Int64.Type),
+				    M = Table.AddColumn(Y, "Month Start", each Date.StartOfMonth([Date]), type date),
+				    R = Table.AddColumn(M, "Quarter", each Text.From(Date.Year([Date])) & " Q" & Text.From(Date.QuarterOfYear([Date])), type text)
+				in
+				    R
+

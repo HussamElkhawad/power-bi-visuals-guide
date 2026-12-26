@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Calendar
+ref table Sales
+ref table Customers
+ref table Daily
+ref table Hours
+ref table Tasks
+ref table Links
+ref table Words
+ref table Bridge
+ref table 'Guide Measures'
+
+ref cultureInfo en-US
+
